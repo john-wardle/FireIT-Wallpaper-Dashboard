@@ -3,6 +3,20 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+$buildScript = Join-Path `
+    $PSScriptRoot `
+    "build-dashboard-data.ps1"
+
+if (-not (Test-Path -LiteralPath $buildScript)) {
+    throw "Dashboard build script was not found: $buildScript"
+}
+
+Write-Host ""
+Write-Host "Refreshing dashboard data from PROJECT_DASHBOARD.json..." `
+    -ForegroundColor Cyan
+
+& $buildScript
+
 $sourceFolder = $PSScriptRoot
 
 $destinationFolder = `

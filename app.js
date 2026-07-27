@@ -171,8 +171,7 @@ const dashboardData =
    Local storage
    ========================================================= */
 
-const storageKey =
-    "fireit-dashboard-task-state";
+
 
 
 function getSavedTaskState() {
@@ -632,6 +631,40 @@ function updateLastUpdated() {
         `Last updated: ${new Date().toLocaleTimeString()}`;
 }
 
+/* =========================================================
+   Wallpaper Engine panel scrolling
+   ========================================================= */
+
+function enablePanelScrolling() {
+    const scrollablePanels =
+        document.querySelectorAll(
+            ".next-actions-card, .current-task-card"
+        );
+
+    scrollablePanels.forEach((panel) => {
+        panel.addEventListener(
+            "wheel",
+            (event) => {
+                const canScroll =
+                    panel.scrollHeight >
+                    panel.clientHeight;
+
+                if (!canScroll) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                panel.scrollTop +=
+                    event.deltaY;
+            },
+            {
+                passive: false
+            }
+        );
+    });
+}
 
 /* =========================================================
    Initialization
@@ -654,3 +687,4 @@ function initializeDashboard() {
 
 
 initializeDashboard();
+enablePanelScrolling();
