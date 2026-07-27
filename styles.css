@@ -1,0 +1,743 @@
+:root {
+    --background-dark: #06101c;
+    --background-mid: #0b192b;
+    --panel: rgba(17, 31, 50, 0.94);
+    --panel-soft: rgba(255, 255, 255, 0.04);
+    --panel-border: rgba(133, 177, 221, 0.22);
+
+    --text-primary: #f4f8fc;
+    --text-secondary: #a8b8c9;
+
+    --accent: #40b8ff;
+    --success: #42d392;
+    --warning: #ffc857;
+    --danger: #ff6b6b;
+
+    --radius-large: 18px;
+    --radius-small: 11px;
+
+    --shadow:
+        0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   Global viewport
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+
+    /*
+        Provides larger text on high-resolution monitors while
+        remaining usable in the Wallpaper Engine editor.
+    */
+    font-size: clamp(16px, 0.48vw, 22px);
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+
+    color: var(--text-primary);
+
+    font-family:
+        "Segoe UI",
+        Inter,
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(28, 101, 156, 0.34),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(22, 148, 117, 0.2),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            var(--background-dark),
+            var(--background-mid) 55%,
+            var(--background-dark)
+        );
+}
+
+/* =========================================================
+   Main dashboard frame
+   ========================================================= */
+
+.dashboard {
+    position: fixed;
+    inset: 0;
+
+    display: grid;
+
+    grid-template-rows:
+        auto
+        minmax(175px, auto)
+        minmax(0, 1fr)
+        auto
+        auto;
+
+    gap: clamp(10px, 0.7vw, 18px);
+
+    width: 100%;
+    height: 100%;
+
+    /*
+        Bottom padding keeps the footer above the Windows taskbar.
+        Top padding keeps the header inside the visible wallpaper area.
+    */
+    padding:
+        clamp(28px, 2.4vh, 56px)
+        clamp(24px, 1.45vw, 56px)
+        clamp(56px, 5.2vh, 96px);
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+.eyebrow,
+.card-label {
+    margin: 0 0 6px;
+
+    color: var(--accent);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+
+    font-size: clamp(2rem, 2.05vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    flex: 0 0 auto;
+
+    padding: 9px 14px;
+
+    color: var(--text-secondary);
+
+    background: rgba(7, 17, 31, 0.72);
+    border: 1px solid var(--panel-border);
+    border-radius: 999px;
+
+    box-shadow: var(--shadow);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    background: var(--success);
+    border-radius: 50%;
+
+    box-shadow: 0 0 13px var(--success);
+}
+
+/* =========================================================
+   Shared cards
+   ========================================================= */
+
+.card {
+    min-width: 0;
+    min-height: 0;
+
+    padding: clamp(16px, 1vw, 28px);
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    margin: 0 0 8px;
+
+    font-size: clamp(1.35rem, 1.25vw, 2.25rem);
+    line-height: 1.15;
+}
+
+.card p {
+    color: var(--text-secondary);
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-bottom: 12px;
+}
+
+/* =========================================================
+   Current Phase and This Week
+   ========================================================= */
+
+.summary-grid {
+    display: grid;
+    gap: clamp(10px, 0.7vw, 18px);
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.summary-grid-two-column {
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+}
+
+.current-phase-card,
+.this-week-card {
+    height: 100%;
+    overflow: hidden;
+}
+
+.phase-header {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+
+    align-items: start;
+    gap: clamp(18px, 1.4vw, 36px);
+}
+
+.phase-name {
+    margin: 0;
+
+    font-size: 0.94rem;
+    line-height: 1.4;
+}
+
+.phase-clock {
+    min-width: 190px;
+
+    padding-left: 24px;
+
+    text-align: right;
+
+    border-left: 1px solid var(--panel-border);
+}
+
+.phase-clock h2 {
+    margin-bottom: 3px;
+
+    font-size: clamp(1.75rem, 1.9vw, 3rem);
+}
+
+.phase-clock p:last-child {
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+.phase-purpose {
+    margin-top: clamp(12px, 1vh, 18px);
+    padding: 12px 15px;
+
+    background: var(--panel-soft);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius-small);
+}
+
+.phase-purpose p:last-child {
+    margin: 0;
+
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.this-week-card #weekly-objective {
+    margin: 0 0 12px;
+
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+.core-task-list {
+    display: grid;
+    gap: 7px;
+}
+
+.core-task-list .task-item {
+    position: relative;
+
+    padding: 9px 12px 9px 34px;
+}
+
+.core-task-list .task-item::before {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+
+    width: 8px;
+    height: 8px;
+
+    content: "";
+
+    background: var(--accent);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 9px rgba(64, 184, 255, 0.7);
+}
+
+/* =========================================================
+   Main implementation workspace
+   ========================================================= */
+
+.implementation-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.55fr)
+        minmax(360px, 0.78fr);
+
+    gap: clamp(10px, 0.7vw, 18px);
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+.next-actions-card,
+.current-task-card {
+    height: 100%;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        rgba(64, 184, 255, 0.5)
+        rgba(255, 255, 255, 0.04);
+}
+
+.next-actions-card::-webkit-scrollbar,
+.current-task-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.next-actions-card::-webkit-scrollbar-track,
+.current-task-card::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.next-actions-card::-webkit-scrollbar-thumb,
+.current-task-card::-webkit-scrollbar-thumb {
+    background: rgba(64, 184, 255, 0.42);
+    border-radius: 999px;
+}
+
+.section-badge,
+.task-status {
+    flex: 0 0 auto;
+
+    padding: 6px 10px;
+
+    color: var(--accent);
+
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    background: rgba(64, 184, 255, 0.09);
+    border: 1px solid rgba(64, 184, 255, 0.25);
+    border-radius: 999px;
+}
+
+.task-status {
+    color: var(--warning);
+
+    background: rgba(255, 200, 87, 0.09);
+    border-color: rgba(255, 200, 87, 0.28);
+}
+
+.section-description {
+    max-width: 900px;
+    margin: -2px 0 13px;
+
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   Tasks and Next Actions
+   ========================================================= */
+
+.task-list,
+.blocker-list {
+    display: grid;
+    gap: 8px;
+}
+
+.task-item,
+.blocker-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 11px 13px;
+
+    background: var(--panel-soft);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius-small);
+}
+
+.task-text {
+    margin: 0;
+
+    color: var(--text-primary) !important;
+}
+
+.next-actions-card .task-list {
+    counter-reset: implementation-step;
+}
+
+.next-actions-card .task-item {
+    position: relative;
+
+    min-height: 50px;
+    padding:
+        12px
+        14px
+        12px
+        54px;
+
+    cursor: pointer;
+}
+
+.next-actions-card .task-item::before {
+    position: absolute;
+    top: 12px;
+    left: 13px;
+
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    content: counter(implementation-step);
+    counter-increment: implementation-step;
+
+    color: var(--text-primary);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    background: rgba(64, 184, 255, 0.14);
+    border: 1px solid rgba(64, 184, 255, 0.28);
+    border-radius: 50%;
+}
+
+.next-actions-card .task-item:hover {
+    background: rgba(64, 184, 255, 0.07);
+    border-color: rgba(64, 184, 255, 0.25);
+}
+
+.next-actions-card .task-item input[type="checkbox"] {
+    flex: 0 0 auto;
+
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.task-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.task-title {
+    margin: 0 0 4px;
+
+    color: var(--text-primary) !important;
+
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.task-instruction {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.76rem;
+    line-height: 1.48;
+}
+
+.next-actions-card .task-item.completed {
+    opacity: 0.58;
+}
+
+.next-actions-card .task-item.completed .task-title {
+    color: var(--text-secondary) !important;
+    text-decoration: line-through;
+}
+
+/* =========================================================
+   Current Task Details
+   ========================================================= */
+
+.detail-group {
+    padding: 11px 0;
+
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.075);
+}
+
+.detail-group:first-of-type {
+    padding-top: 2px;
+    border-top: 0;
+}
+
+.detail-label {
+    margin: 0 0 5px;
+
+    color: var(--accent) !important;
+
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.8rem;
+    line-height: 1.48;
+}
+
+.detail-title {
+    color: var(--text-primary);
+
+    font-size: 0.92rem;
+    font-weight: 650;
+}
+
+.verification-list {
+    display: grid;
+    gap: 5px;
+
+    margin: 6px 0 0;
+    padding-left: 18px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.76rem;
+    line-height: 1.4;
+}
+
+.file-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.file-tags span {
+    padding: 5px 8px;
+
+    color: var(--text-primary);
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 0.7rem;
+
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 6px;
+}
+
+/* =========================================================
+   Blockers
+   ========================================================= */
+
+.blocker-panel {
+    min-height: 0;
+
+    padding:
+        11px
+        18px;
+
+    border-left:
+        4px solid
+        var(--success);
+}
+
+.blocker-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.blocker-panel-heading h2 {
+    margin: 0;
+
+    font-size: 1.15rem;
+}
+
+.blocker-panel-heading #blocker-count {
+    margin: 0;
+
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.blocker-panel .blocker-list {
+    margin-top: 5px;
+}
+
+.blocker-panel .empty-message {
+    margin: 0;
+    padding: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
+.blocker-item {
+    border-left: 4px solid var(--warning);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 0 3px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.67rem;
+}
+
+/* =========================================================
+   Responsive behavior
+   ========================================================= */
+
+@media (max-width: 1150px) {
+    html {
+        font-size: 16px;
+    }
+
+    .dashboard {
+        grid-template-rows:
+            auto
+            auto
+            minmax(0, 1fr)
+            auto
+            auto;
+
+        padding:
+            20px
+            20px
+            54px;
+    }
+
+    .summary-grid-two-column,
+    .implementation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-grid-two-column {
+        overflow-y: auto;
+    }
+
+    .implementation-grid {
+        overflow-y: auto;
+    }
+
+    .next-actions-card,
+    .current-task-card {
+        height: auto;
+        overflow: visible;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .phase-header {
+        grid-template-columns: 1fr;
+    }
+
+    .phase-clock {
+        min-width: 0;
+
+        padding-top: 12px;
+        padding-left: 0;
+
+        text-align: left;
+
+        border-top: 1px solid var(--panel-border);
+        border-left: 0;
+    }
+
+    .blocker-panel-heading,
+    .dashboard-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

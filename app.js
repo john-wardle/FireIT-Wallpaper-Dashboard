@@ -1,0 +1,502 @@
+"use strict";
+
+/* =========================================================
+   Dashboard data
+   ========================================================= */
+
+const dashboardData = window.dashboardData;
+
+if (!dashboardData) {
+    throw new Error(
+        "Dashboard data was not loaded. Confirm dashboard-data.js loads before app.js."
+    );
+}
+
+
+/* =========================================================
+   Local storage
+   ========================================================= */
+
+const storageKey =
+    "fireit-dashboard-task-state";
+
+
+function getSavedTaskState() {
+    const savedState =
+        localStorage.getItem(storageKey);
+
+    if (!savedState) {
+        return {};
+    }
+
+    try {
+        const parsedState =
+            JSON.parse(savedState);
+
+        if (
+            parsedState === null ||
+            typeof parsedState !== "object" ||
+            Array.isArray(parsedState)
+        ) {
+            return {};
+        }
+
+        return parsedState;
+    } catch (error) {
+        console.error(
+            "Could not read saved task state:",
+            error
+        );
+
+        return {};
+    }
+}
+
+
+function saveTaskState(taskState) {
+    try {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(taskState)
+        );
+    } catch (error) {
+        console.error(
+            "Could not save task state:",
+            error
+        );
+    }
+}
+
+
+/* =========================================================
+   Current phase
+   ========================================================= */
+
+function renderPhase() {
+    const phaseNumberElement =
+        document.getElementById("current-phase");
+
+    const phaseNameElement =
+        document.getElementById("current-phase-name");
+
+    const phaseOutcomeElement =
+        document.getElementById("phase-outcome");
+
+    phaseNumberElement.textContent =
+        `Phase ${dashboardData.currentPhase.number}`;
+
+    phaseNameElement.textContent =
+        dashboardData.currentPhase.name;
+
+    phaseOutcomeElement.textContent =
+        dashboardData.currentPhase.outcome;
+}
+
+
+/* =========================================================
+   This Week
+   ========================================================= */
+
+function renderWeeklyTasks() {
+    const weeklyObjectiveElement =
+        document.getElementById("weekly-objective");
+
+    const weeklyTaskListElement =
+        document.getElementById("weekly-task-list");
+
+    weeklyObjectiveElement.textContent =
+        dashboardData.weeklyObjective;
+
+    weeklyTaskListElement.replaceChildren();
+
+    dashboardData.weeklyTasks.forEach((task) => {
+        const taskItem =
+            document.createElement("div");
+
+        const taskText =
+            document.createElement("p");
+
+        taskItem.className =
+            "task-item";
+
+        taskText.className =
+            "task-text";
+
+        taskText.textContent =
+            task;
+
+        taskItem.appendChild(taskText);
+        weeklyTaskListElement.appendChild(taskItem);
+    });
+}
+
+
+/* =========================================================
+   Next Actions
+   ========================================================= */
+
+function renderNextActions() {
+    const taskListElement =
+        document.getElementById("task-list");
+
+    const savedState =
+        getSavedTaskState();
+
+    taskListElement.replaceChildren();
+
+    dashboardData.tasks.forEach((task) => {
+        const taskItem =
+            document.createElement("label");
+
+        const checkbox =
+            document.createElement("input");
+
+        const taskContent =
+            document.createElement("div");
+
+        const taskTitle =
+            document.createElement("p");
+
+        const taskInstruction =
+            document.createElement("p");
+
+        const isCompleted =
+            savedState[task.id] === true;
+
+        taskItem.className =
+            "task-item";
+
+        taskItem.classList.toggle(
+            "completed",
+            isCompleted
+        );
+
+        checkbox.type =
+            "checkbox";
+
+        checkbox.checked =
+            isCompleted;
+
+        checkbox.setAttribute(
+            "aria-label",
+            `Mark ${task.title} complete`
+        );
+
+        taskContent.className =
+            "task-content";
+
+        taskTitle.className =
+            "task-text task-title";
+
+        taskTitle.textContent =
+            task.title;
+
+        taskInstruction.className =
+            "task-instruction";
+
+        taskInstruction.textContent =
+            task.instruction;
+
+        checkbox.addEventListener(
+            "change",
+            () => {
+                savedState[task.id] =
+                    checkbox.checked;
+
+                saveTaskState(savedState);
+
+                taskItem.classList.toggle(
+                    "completed",
+                    checkbox.checked
+                );
+
+                updateCurrentTask();
+                updateLastUpdated();
+            }
+        );
+
+        taskContent.append(
+            taskTitle,
+            taskInstruction
+        );
+
+        taskItem.append(
+            checkbox,
+            taskContent
+        );
+
+        taskListElement.appendChild(taskItem);
+    });
+}
+
+
+/* =========================================================
+   Current Task Details
+   ========================================================= */
+
+function updateCurrentTask() {
+    const savedState =
+        getSavedTaskState();
+
+    const currentTask =
+        dashboardData.tasks.find(
+            (task) =>
+                savedState[task.id] !== true
+        );
+
+    const statusElement =
+        document.querySelector(".task-status");
+
+    const titleElement =
+        document.getElementById(
+            "current-task-title"
+        );
+
+    const purposeElement =
+        document.getElementById(
+            "current-task-purpose"
+        );
+
+    const resultElement =
+        document.getElementById(
+            "current-task-result"
+        );
+
+    const verificationElement =
+        document.getElementById(
+            "current-task-verification"
+        );
+
+    const fileTagContainer =
+        document.querySelector(".file-tags");
+
+    verificationElement.replaceChildren();
+    fileTagContainer.replaceChildren();
+
+    if (!currentTask) {
+        statusElement.textContent =
+            "Complete";
+
+        titleElement.textContent =
+            "All current implementation actions are complete";
+
+        purposeElement.textContent =
+            "The current dashboard milestone has been completed.";
+
+        resultElement.textContent =
+            "Review the completed work and define the next project phase.";
+
+        const completeItem =
+            document.createElement("li");
+
+        completeItem.textContent =
+            "All listed actions have been completed.";
+
+        verificationElement.appendChild(
+            completeItem
+        );
+
+        const completedTag =
+            document.createElement("span");
+
+        completedTag.textContent =
+            "Milestone complete";
+
+        fileTagContainer.appendChild(
+            completedTag
+        );
+
+        return;
+    }
+
+    statusElement.textContent =
+        "In Progress";
+
+    titleElement.textContent =
+        currentTask.title;
+
+    purposeElement.textContent =
+        currentTask.purpose;
+
+    resultElement.textContent =
+        currentTask.expectedResult;
+
+    currentTask.verification.forEach(
+        (verificationItem) => {
+            const listItem =
+                document.createElement("li");
+
+            listItem.textContent =
+                verificationItem;
+
+            verificationElement.appendChild(
+                listItem
+            );
+        }
+    );
+
+    currentTask.files.forEach((file) => {
+        const fileTag =
+            document.createElement("span");
+
+        fileTag.textContent =
+            file;
+
+        fileTagContainer.appendChild(
+            fileTag
+        );
+    });
+}
+
+
+/* =========================================================
+   Blockers
+   ========================================================= */
+
+function renderBlockers() {
+    const blockerPanel =
+        document.getElementById(
+            "blocker-panel"
+        );
+
+    const blockerListElement =
+        document.getElementById(
+            "blocker-list"
+        );
+
+    const blockerCountElement =
+        document.getElementById(
+            "blocker-count"
+        );
+
+    blockerListElement.replaceChildren();
+
+    if (dashboardData.blockers.length === 0) {
+        blockerCountElement.textContent =
+            "No active blockers";
+
+        blockerPanel.classList.remove(
+            "has-blockers"
+        );
+
+        const emptyMessage =
+            document.createElement("p");
+
+        emptyMessage.className =
+            "empty-message";
+
+        emptyMessage.textContent =
+            "No active blockers. Work may proceed.";
+
+        blockerListElement.appendChild(
+            emptyMessage
+        );
+
+        return;
+    }
+
+    blockerCountElement.textContent =
+        `${dashboardData.blockers.length} active blocker(s)`;
+
+    blockerPanel.classList.add(
+        "has-blockers"
+    );
+
+    dashboardData.blockers.forEach(
+        (blocker) => {
+            const blockerItem =
+                document.createElement("div");
+
+            blockerItem.className =
+                "blocker-item";
+
+            if (typeof blocker === "string") {
+                blockerItem.textContent =
+                    blocker;
+            } else {
+                blockerItem.textContent =
+                    blocker.title ??
+                    "Unnamed blocker";
+            }
+
+            blockerListElement.appendChild(
+                blockerItem
+            );
+        }
+    );
+}
+
+
+/* =========================================================
+   Clock and activity time
+   ========================================================= */
+
+function updateClock() {
+    const now =
+        new Date();
+
+    const currentTimeElement =
+        document.getElementById(
+            "current-time"
+        );
+
+    const currentDateElement =
+        document.getElementById(
+            "current-date"
+        );
+
+    currentTimeElement.textContent =
+        now.toLocaleTimeString(
+            [],
+            {
+                hour: "numeric",
+                minute: "2-digit",
+                second: "2-digit"
+            }
+        );
+
+    currentDateElement.textContent =
+        now.toLocaleDateString(
+            [],
+            {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        );
+}
+
+
+function updateLastUpdated() {
+    const lastUpdatedElement =
+        document.getElementById(
+            "last-updated"
+        );
+
+    lastUpdatedElement.textContent =
+        `Last updated: ${new Date().toLocaleTimeString()}`;
+}
+
+
+/* =========================================================
+   Initialization
+   ========================================================= */
+
+function initializeDashboard() {
+    renderPhase();
+    renderWeeklyTasks();
+    renderNextActions();
+    updateCurrentTask();
+    renderBlockers();
+    updateClock();
+    updateLastUpdated();
+
+    window.setInterval(
+        updateClock,
+        1000
+    );
+}
+
+
+initializeDashboard();

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FireIT Project Command Center</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">FIREIT DEVELOPMENT</p>
+                <h1>Project Command Center</h1>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span>Dashboard Active</span>
+            </div>
+        </header>
+
+        <section class="summary-grid summary-grid-two-column">
+
+            <article class="card current-phase-card">
+                <div class="phase-header">
+                    <div>
+                        <p class="card-label">Current Phase</p>
+
+                        <h2 id="current-phase">
+                            Phase 1
+                        </h2>
+
+                        <p
+                            id="current-phase-name"
+                            class="phase-name"
+                        >
+                            Stabilize the Python Prototype
+                        </p>
+                    </div>
+
+                    <div class="phase-clock">
+                        <p class="card-label">Current Time</p>
+
+                        <h2 id="current-time">
+                            --:--
+                        </h2>
+
+                        <p id="current-date">
+                            Loading date...
+                        </p>
+                    </div>
+                </div>
+
+                <div class="phase-purpose">
+                    <p class="card-label">Phase Outcome</p>
+
+                    <p id="phase-outcome">
+                        Keep the current prototype stable, documented,
+                        tested, and useful while the long-term system
+                        architecture is developed.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card this-week-card">
+                <p class="card-label">This Week</p>
+
+                <h2>Core Phase Tasks</h2>
+
+                <p id="weekly-objective">
+                    Complete the immediate foundation required to make
+                    the project dashboard operational.
+                </p>
+
+                <div
+                    id="weekly-task-list"
+                    class="task-list core-task-list"
+                >
+                    <div class="task-item">
+                        <p class="task-text">
+                            Build and verify the initial Wallpaper Engine
+                            dashboard interface.
+                        </p>
+                    </div>
+
+                    <div class="task-item">
+                        <p class="task-text">
+                            Define how project phase, current task, and
+                            implementation-step information will be stored.
+                        </p>
+                    </div>
+
+                    <div class="task-item">
+                        <p class="task-text">
+                            Prepare the dashboard for structured checklist
+                            data instead of temporary hard-coded content.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="implementation-grid">
+
+            <article class="card next-actions-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="card-label">
+                            Implementation Sequence
+                        </p>
+
+                        <h2>Next Actions</h2>
+                    </div>
+
+                    <span class="section-badge">
+                        Detailed Steps
+                    </span>
+                </div>
+
+                <p class="section-description">
+                    Complete these actions in order. Each action should
+                    eventually include verification criteria, related files,
+                    expected results, and troubleshooting guidance.
+                </p>
+
+                <div id="task-list" class="task-list">
+                    <p class="empty-message">
+                        Detailed implementation steps will appear here.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card current-task-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="card-label">
+                            Active Work Item
+                        </p>
+
+                        <h2>Current Task Details</h2>
+                    </div>
+
+                    <span class="task-status">
+                        In Progress
+                    </span>
+                </div>
+
+                <div class="detail-group">
+                    <p class="detail-label">
+                        Current Task
+                    </p>
+
+                    <p
+                        id="current-task-title"
+                        class="detail-value detail-title"
+                    >
+                        Build the initial dashboard layout
+                    </p>
+                </div>
+
+                <div class="detail-group">
+                    <p class="detail-label">
+                        Purpose
+                    </p>
+
+                    <p id="current-task-purpose" class="detail-value">
+                        Create a clear desktop command center that shows
+                        the current project phase, weekly priorities,
+                        detailed implementation actions, and the active
+                        work item.
+                    </p>
+                </div>
+
+                <div class="detail-group">
+                    <p class="detail-label">
+                        Expected Result
+                    </p>
+
+                    <p id="current-task-result" class="detail-value">
+                        The browser and Wallpaper Engine preview display
+                        the revised layout without missing content,
+                        overlapping panels, or JavaScript errors.
+                    </p>
+                </div>
+
+                <div class="detail-group">
+                    <p class="detail-label">
+                        Verification
+                    </p>
+
+                    <ul
+                        id="current-task-verification"
+                        class="verification-list"
+                    >
+                        <li>Current Phase and Current Time share one panel.</li>
+                        <li>This Week displays the core phase tasks.</li>
+                        <li>Next Actions displays implementation steps.</li>
+                        <li>Current Task Details explains the active task.</li>
+                    </ul>
+                </div>
+
+                <div class="detail-group">
+                    <p class="detail-label">
+                        Related Files
+                    </p>
+
+                    <div class="file-tags">
+                        <span>index.html</span>
+                        <span>styles.css</span>
+                        <span>app.js</span>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <section
+            id="blocker-panel"
+            class="card blocker-panel"
+        >
+            <div class="blocker-panel-heading">
+                <div>
+                    <p class="card-label">
+                        Issues Requiring Attention
+                    </p>
+
+                    <h2>Blockers</h2>
+                </div>
+
+                <p id="blocker-count">
+                    No active blockers
+                </p>
+            </div>
+
+            <div id="blocker-list" class="blocker-list">
+                <p class="empty-message">
+                    No active blockers. Work may proceed.
+                </p>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>FireIT Wallpaper Dashboard</span>
+
+            <span id="last-updated">
+                Last updated: Not yet
+            </span>
+        </footer>
+
+        <!--
+            Temporary hidden elements retained until app.js is revised
+            in the next step.
+        -->
+        <div hidden>
+            <span id="overall-progress">0%</span>
+            <div id="overall-progress-bar"></div>
+            <span id="task-count"></span>
+            <span id="project-health"></span>
+        </div>
+
+    </main>
+
+    <script src="dashboard-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
