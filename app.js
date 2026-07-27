@@ -4,21 +4,174 @@
    Dashboard data
    ========================================================= */
 
-const dashboardData = window.dashboardData;
+const storageKey =
+    "fireit-dashboard-task-state";
 
-if (!dashboardData) {
+const projectPlan =
+    window.projectPlan;
+
+if (!projectPlan) {
     throw new Error(
-        "Dashboard data was not loaded. Confirm dashboard-data.js loads before app.js."
+        "Project plan was not loaded. Confirm dashboard-data.js loads before app.js."
     );
 }
+
+
+function readPlanTaskState() {
+    const savedState =
+        localStorage.getItem(storageKey);
+
+    if (!savedState) {
+        return {};
+    }
+
+    try {
+        const parsedState =
+            JSON.parse(savedState);
+
+        if (
+            parsedState === null ||
+            typeof parsedState !== "object" ||
+            Array.isArray(parsedState)
+        ) {
+            return {};
+        }
+
+        return parsedState;
+    } catch (error) {
+        console.error(
+            "Could not read project task state:",
+            error
+        );
+
+        return {};
+    }
+}
+
+
+function getPhaseTasks(phase) {
+    if (!phase?.taskGroups) {
+        return [];
+    }
+
+    return phase.taskGroups.flatMap(
+        (taskGroup) =>
+            Array.isArray(taskGroup.tasks)
+                ? taskGroup.tasks
+                : []
+    );
+}
+
+
+function selectActivePhase(
+    phases,
+    savedState
+) {
+    const orderedPhases =
+        [...phases].sort(
+            (firstPhase, secondPhase) =>
+                firstPhase.number -
+                secondPhase.number
+        );
+
+    const incompletePhase =
+        orderedPhases.find((phase) => {
+            const phaseTasks =
+                getPhaseTasks(phase);
+
+            return phaseTasks.some(
+                (task) =>
+                    savedState[task.id] !== true
+            );
+        });
+
+    return (
+        incompletePhase ??
+        orderedPhases.at(-1)
+    );
+}
+
+
+function buildDashboardDataFromPlan(plan) {
+    if (
+        !Array.isArray(plan.phases) ||
+        plan.phases.length === 0
+    ) {
+        throw new Error(
+            "The project plan does not contain any phases."
+        );
+    }
+
+    const savedState =
+        readPlanTaskState();
+
+    const activePhase =
+        selectActivePhase(
+            plan.phases,
+            savedState
+        );
+
+    const phaseTasks =
+        getPhaseTasks(activePhase);
+
+    const incompleteTasks =
+        phaseTasks.filter(
+            (task) =>
+                savedState[task.id] !== true
+        );
+
+    const weeklyTasks =
+        incompleteTasks
+            .slice(0, 3)
+            .map((task) => task.title);
+
+    if (weeklyTasks.length === 0) {
+        weeklyTasks.push(
+            "Review the completed phase and prepare to advance the project plan."
+        );
+    }
+
+    return {
+        currentPhase: {
+            number:
+                activePhase.number,
+
+            name:
+                activePhase.name,
+
+            outcome:
+                activePhase.goal
+        },
+
+        weeklyObjective:
+            incompleteTasks.length > 0
+                ? `Advance Phase ${activePhase.number} by completing and verifying the next priority work items.`
+                : `Verify that Phase ${activePhase.number} is complete and prepare the next project milestone.`,
+
+        weeklyTasks,
+
+        tasks:
+            phaseTasks,
+
+        blockers:
+            Array.isArray(plan.blockers)
+                ? plan.blockers
+                : []
+    };
+}
+
+
+const dashboardData =
+    buildDashboardDataFromPlan(
+        projectPlan
+    );
 
 
 /* =========================================================
    Local storage
    ========================================================= */
 
-const storageKey =
-    "fireit-dashboard-task-state";
+
 
 
 function getSavedTaskState() {
@@ -478,6 +631,40 @@ function updateLastUpdated() {
         `Last updated: ${new Date().toLocaleTimeString()}`;
 }
 
+/* =========================================================
+   Wallpaper Engine panel scrolling
+   ========================================================= */
+
+function enablePanelScrolling() {
+    const scrollablePanels =
+        document.querySelectorAll(
+            ".next-actions-card, .current-task-card"
+        );
+
+    scrollablePanels.forEach((panel) => {
+        panel.addEventListener(
+            "wheel",
+            (event) => {
+                const canScroll =
+                    panel.scrollHeight >
+                    panel.clientHeight;
+
+                if (!canScroll) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                panel.scrollTop +=
+                    event.deltaY;
+            },
+            {
+                passive: false
+            }
+        );
+    });
+}
 
 /* =========================================================
    Initialization
@@ -500,3 +687,4 @@ function initializeDashboard() {
 
 
 initializeDashboard();
+enablePanelScrolling();
