@@ -28,6 +28,22 @@
     box-sizing: border-box;
 }
 
+.visually-hidden {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    border: 0;
+
+    clip: rect(0 0 0 0);
+}
+
 html {
     width: 100%;
     height: 100%;
@@ -605,6 +621,8 @@ body {
 
 .blocker-panel {
     min-height: 0;
+    max-height: min(28vh, 260px);
+    overflow-y: auto;
 
     padding:
         11px
@@ -613,6 +631,10 @@ body {
     border-left:
         4px solid
         var(--success);
+}
+
+.blocker-panel.has-blockers {
+    border-left-color: var(--warning);
 }
 
 .blocker-panel-heading {
@@ -635,8 +657,108 @@ body {
     white-space: nowrap;
 }
 
+.blocker-form {
+    display: grid;
+    gap: 7px;
+
+    margin-top: 8px;
+}
+
+.blocker-input-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        auto;
+    gap: 7px;
+}
+
+.blocker-form input,
+.blocker-form textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 8px 10px;
+
+    color: var(--text-primary);
+
+    font: inherit;
+    font-size: 0.75rem;
+
+    background: rgba(7, 17, 31, 0.7);
+    border: 1px solid rgba(133, 177, 221, 0.2);
+    border-radius: 8px;
+    outline: 0;
+}
+
+.blocker-form textarea {
+    resize: vertical;
+    min-height: 58px;
+    max-height: 110px;
+
+    line-height: 1.35;
+}
+
+.blocker-form input::placeholder,
+.blocker-form textarea::placeholder {
+    color: rgba(168, 184, 201, 0.68);
+}
+
+.blocker-form input:focus,
+.blocker-form textarea:focus {
+    border-color: rgba(64, 184, 255, 0.58);
+    box-shadow: 0 0 0 2px rgba(64, 184, 255, 0.13);
+}
+
+.blocker-secondary-button,
+.blocker-add-button,
+.blocker-clear-button {
+    flex: 0 0 auto;
+
+    min-height: 34px;
+    padding: 0 11px;
+
+    color: var(--text-primary);
+
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 8px;
+}
+
+.blocker-add-button {
+    color: #06101c;
+
+    background: var(--success);
+    border-color: rgba(66, 211, 146, 0.72);
+}
+
+.blocker-secondary-button:hover,
+.blocker-clear-button:hover {
+    background: rgba(64, 184, 255, 0.12);
+    border-color: rgba(64, 184, 255, 0.34);
+}
+
+.blocker-add-button:hover {
+    background: #64e6ad;
+}
+
+.blocker-secondary-button:disabled {
+    color: rgba(168, 184, 201, 0.46);
+
+    cursor: not-allowed;
+
+    background: rgba(255, 255, 255, 0.035);
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
 .blocker-panel .blocker-list {
-    margin-top: 5px;
+    margin-top: 9px;
 }
 
 .blocker-panel .empty-message {
@@ -650,7 +772,103 @@ body {
 }
 
 .blocker-item {
+    justify-content: space-between;
+
     border-left: 4px solid var(--warning);
+}
+
+.blocker-source-plan {
+    border-left-color: var(--accent);
+}
+
+.blocker-source-system {
+    border-left-color: var(--danger);
+}
+
+.blocker-content {
+    display: grid;
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.blocker-source {
+    justify-self: start;
+
+    padding: 3px 7px;
+
+    color: var(--accent);
+
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    background: rgba(64, 184, 255, 0.09);
+    border: 1px solid rgba(64, 184, 255, 0.22);
+    border-radius: 999px;
+}
+
+.blocker-source-system .blocker-source {
+    color: var(--danger);
+
+    background: rgba(255, 107, 107, 0.1);
+    border-color: rgba(255, 107, 107, 0.24);
+}
+
+.blocker-source-manual .blocker-source {
+    color: var(--warning);
+
+    background: rgba(255, 200, 87, 0.1);
+    border-color: rgba(255, 200, 87, 0.24);
+}
+
+.blocker-title,
+.blocker-detail,
+.blocker-meta {
+    margin: 0;
+}
+
+.blocker-title {
+    color: var(--text-primary);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.blocker-detail {
+    color: var(--text-secondary);
+
+    font-size: 0.74rem;
+    line-height: 1.42;
+}
+
+.blocker-meta {
+    color: rgba(168, 184, 201, 0.78);
+
+    font-size: 0.67rem;
+    line-height: 1.35;
+}
+
+.blocker-clear-button {
+    align-self: start;
+
+    min-height: 30px;
+    padding: 0 10px;
+}
+
+.blocker-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.blocker-panel::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.blocker-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 200, 87, 0.45);
+    border-radius: 999px;
 }
 
 /* =========================================================
@@ -738,6 +956,20 @@ body {
     .blocker-panel-heading,
     .dashboard-footer {
         align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .blocker-input-row {
+        grid-template-columns: 1fr;
+    }
+
+    .blocker-secondary-button,
+    .blocker-add-button,
+    .blocker-clear-button {
+        width: 100%;
+    }
+
+    .blocker-item {
         flex-direction: column;
     }
 }

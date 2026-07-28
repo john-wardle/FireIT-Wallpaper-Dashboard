@@ -242,6 +242,59 @@
                 </p>
             </div>
 
+            <form
+                id="blocker-form"
+                class="blocker-form"
+                autocomplete="off"
+            >
+                <div class="blocker-input-row">
+                    <label
+                        class="visually-hidden"
+                        for="blocker-title-input"
+                    >
+                        Blocker title
+                    </label>
+
+                    <input
+                        id="blocker-title-input"
+                        name="blocker-title"
+                        type="text"
+                        maxlength="120"
+                        placeholder="Add blocker"
+                    >
+
+                    <button
+                        id="block-current-task-button"
+                        type="button"
+                        class="blocker-secondary-button"
+                    >
+                        Block task
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="blocker-add-button"
+                    >
+                        + Add
+                    </button>
+                </div>
+
+                <label
+                    class="visually-hidden"
+                    for="blocker-detail-input"
+                >
+                    Blocker detail
+                </label>
+
+                <textarea
+                    id="blocker-detail-input"
+                    name="blocker-detail"
+                    rows="2"
+                    maxlength="260"
+                    placeholder="Optional detail"
+                ></textarea>
+            </form>
+
             <div id="blocker-list" class="blocker-list">
                 <p class="empty-message">
                     No active blockers. Work may proceed.
