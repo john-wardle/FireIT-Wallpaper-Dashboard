@@ -262,6 +262,79 @@ body {
     line-height: 1.4;
 }
 
+.phase-title-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.phase-title-row h2 {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+}
+
+.phase-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.phase-tab {
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    color: var(--text-secondary);
+
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 999px;
+}
+
+.phase-tab:hover {
+    color: var(--text-primary);
+
+    background: rgba(64, 184, 255, 0.13);
+    border-color: rgba(64, 184, 255, 0.32);
+}
+
+.phase-tab.complete {
+    color: #06101c;
+
+    background: var(--success);
+    border-color: rgba(66, 211, 146, 0.82);
+    box-shadow:
+        0 0 13px rgba(66, 211, 146, 0.28);
+}
+
+.phase-tab.active-phase {
+    box-shadow:
+        inset 0 0 0 1px rgba(66, 211, 146, 0.58);
+}
+
+.phase-tab.selected {
+    color: #06101c;
+
+    background: var(--accent);
+    border-color: rgba(64, 184, 255, 0.85);
+    box-shadow:
+        0 0 16px rgba(64, 184, 255, 0.36);
+}
+
 .phase-clock {
     min-width: 190px;
 
@@ -360,27 +433,60 @@ body {
 
     overflow-y: auto;
     overflow-x: hidden;
+}
 
-    scrollbar-width: thin;
+.phase-tabs,
+.next-actions-card,
+.current-task-card,
+.blocker-panel,
+.summary-grid-two-column,
+.implementation-grid {
+    scrollbar-width: auto;
     scrollbar-color:
-        rgba(64, 184, 255, 0.5)
-        rgba(255, 255, 255, 0.04);
+        rgba(64, 184, 255, 0.86)
+        rgba(255, 255, 255, 0.08);
 }
 
+.phase-tabs::-webkit-scrollbar,
 .next-actions-card::-webkit-scrollbar,
-.current-task-card::-webkit-scrollbar {
-    width: 8px;
+.current-task-card::-webkit-scrollbar,
+.blocker-panel::-webkit-scrollbar,
+.summary-grid-two-column::-webkit-scrollbar,
+.implementation-grid::-webkit-scrollbar {
+    width: 18px;
+    height: 18px;
 }
 
+.phase-tabs::-webkit-scrollbar-track,
 .next-actions-card::-webkit-scrollbar-track,
-.current-task-card::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.04);
+.current-task-card::-webkit-scrollbar-track,
+.blocker-panel::-webkit-scrollbar-track,
+.summary-grid-two-column::-webkit-scrollbar-track,
+.implementation-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border:
+        5px solid
+        rgba(17, 31, 50, 0.94);
+    border-radius: 999px;
 }
 
+.phase-tabs::-webkit-scrollbar-thumb,
 .next-actions-card::-webkit-scrollbar-thumb,
-.current-task-card::-webkit-scrollbar-thumb {
-    background: rgba(64, 184, 255, 0.42);
+.current-task-card::-webkit-scrollbar-thumb,
+.blocker-panel::-webkit-scrollbar-thumb,
+.summary-grid-two-column::-webkit-scrollbar-thumb,
+.implementation-grid::-webkit-scrollbar-thumb {
+    min-width: 58px;
+    min-height: 58px;
+
+    background: rgba(64, 184, 255, 0.86);
+    background-clip: content-box;
+    border:
+        4px solid
+        transparent;
     border-radius: 999px;
+    box-shadow:
+        inset 0 0 0 1px rgba(244, 248, 252, 0.18);
 }
 
 .section-badge,
@@ -657,20 +763,84 @@ body {
     white-space: nowrap;
 }
 
-.blocker-form {
-    display: grid;
+.blocker-action-row {
+    display: flex;
+    align-items: center;
     gap: 7px;
 
     margin-top: 8px;
 }
 
-.blocker-input-row {
+.blocker-dialog {
+    width: min(460px, calc(100vw - 32px));
+    padding: 0;
+
+    color: var(--text-primary);
+
+    background: rgba(10, 22, 38, 0.98);
+    border: 1px solid rgba(133, 177, 221, 0.28);
+    border-radius: 8px;
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.blocker-dialog:not([open]) {
+    display: none;
+}
+
+.blocker-dialog::backdrop {
+    background: rgba(2, 8, 16, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.blocker-form {
     display: grid;
-    grid-template-columns:
-        minmax(0, 1fr)
-        auto
-        auto;
-    gap: 7px;
+    gap: 10px;
+
+    margin: 0;
+    padding: 16px;
+}
+
+.blocker-dialog-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.blocker-dialog-heading h3 {
+    margin: 2px 0 0;
+
+    font-size: 1.05rem;
+}
+
+.blocker-dialog-close {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    color: var(--text-secondary);
+
+    font: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+
+    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 8px;
+}
+
+.blocker-dialog-close:hover {
+    color: var(--text-primary);
+
+    background: rgba(255, 107, 107, 0.12);
+    border-color: rgba(255, 107, 107, 0.32);
 }
 
 .blocker-form input,
@@ -708,6 +878,17 @@ body {
 .blocker-form textarea:focus {
     border-color: rgba(64, 184, 255, 0.58);
     box-shadow: 0 0 0 2px rgba(64, 184, 255, 0.13);
+}
+
+.blocker-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+.blocker-dialog-actions .blocker-keyboard-toggle {
+    margin-right: auto;
 }
 
 .blocker-secondary-button,
@@ -748,6 +929,13 @@ body {
     background: #64e6ad;
 }
 
+.blocker-keyboard-toggle[aria-expanded="true"] {
+    color: #06101c;
+
+    background: var(--accent);
+    border-color: rgba(64, 184, 255, 0.78);
+}
+
 .blocker-secondary-button:disabled {
     color: rgba(168, 184, 201, 0.46);
 
@@ -755,6 +943,54 @@ body {
 
     background: rgba(255, 255, 255, 0.035);
     border-color: rgba(255, 255, 255, 0.07);
+}
+
+.blocker-keyboard {
+    display: grid;
+    grid-template-columns:
+        repeat(10, minmax(0, 1fr));
+    gap: 5px;
+
+    padding: 7px;
+
+    background: rgba(7, 17, 31, 0.54);
+    border: 1px solid rgba(133, 177, 221, 0.16);
+    border-radius: 8px;
+}
+
+.blocker-keyboard[hidden] {
+    display: none;
+}
+
+.blocker-key {
+    min-width: 0;
+    height: 29px;
+    padding: 0 6px;
+
+    color: var(--text-primary);
+
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+}
+
+.blocker-key:hover {
+    background: rgba(64, 184, 255, 0.13);
+    border-color: rgba(64, 184, 255, 0.32);
+}
+
+.blocker-key-wide {
+    grid-column: span 2;
+}
+
+.blocker-key-extra-wide {
+    grid-column: span 3;
 }
 
 .blocker-panel .blocker-list {
@@ -774,14 +1010,30 @@ body {
 .blocker-item {
     justify-content: space-between;
 
+    cursor: pointer;
+
     border-left: 4px solid var(--warning);
+}
+
+.blocker-item:hover {
+    background: rgba(255, 200, 87, 0.075);
+    border-color: rgba(255, 200, 87, 0.22);
+    border-left-color: var(--warning);
 }
 
 .blocker-source-plan {
     border-left-color: var(--accent);
 }
 
+.blocker-source-plan:hover {
+    border-left-color: var(--accent);
+}
+
 .blocker-source-system {
+    border-left-color: var(--danger);
+}
+
+.blocker-source-system:hover {
     border-left-color: var(--danger);
 }
 
@@ -858,19 +1110,6 @@ body {
     padding: 0 10px;
 }
 
-.blocker-panel::-webkit-scrollbar {
-    width: 8px;
-}
-
-.blocker-panel::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.blocker-panel::-webkit-scrollbar-thumb {
-    background: rgba(255, 200, 87, 0.45);
-    border-radius: 999px;
-}
-
 /* =========================================================
    Footer
    ========================================================= */
@@ -941,6 +1180,17 @@ body {
         grid-template-columns: 1fr;
     }
 
+    .phase-title-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .phase-tabs {
+        width: 100%;
+        padding-bottom: 2px;
+    }
+
     .phase-clock {
         min-width: 0;
 
@@ -959,8 +1209,19 @@ body {
         flex-direction: column;
     }
 
-    .blocker-input-row {
-        grid-template-columns: 1fr;
+    .blocker-action-row,
+    .blocker-dialog-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .blocker-dialog-actions .blocker-keyboard-toggle {
+        margin-right: 0;
+    }
+
+    .blocker-keyboard {
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
     }
 
     .blocker-secondary-button,

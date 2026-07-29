@@ -10,8 +10,26 @@ const storageKey =
 const blockerStorageKey =
     "fireit-dashboard-blocker-state";
 
-const projectPlan =
+const dataRefreshIntervalMs =
+    60 * 1000;
+
+const fullReloadFallbackIntervalMs =
+    5 * 60 * 1000;
+
+let projectPlan =
     window.projectPlan;
+
+let selectedPhaseId =
+    "";
+
+let dashboardDataSignature =
+    "";
+
+let hasSuccessfulDataRefresh =
+    false;
+
+let dataRefreshFailureCount =
+    0;
 
 if (!projectPlan) {
     throw new Error(
@@ -66,16 +84,21 @@ function getPhaseTasks(phase) {
 }
 
 
+function getOrderedPhases(phases) {
+    return [...phases].sort(
+        (firstPhase, secondPhase) =>
+            firstPhase.number -
+            secondPhase.number
+    );
+}
+
+
 function selectActivePhase(
     phases,
     savedState
 ) {
     const orderedPhases =
-        [...phases].sort(
-            (firstPhase, secondPhase) =>
-                firstPhase.number -
-                secondPhase.number
-        );
+        getOrderedPhases(phases);
 
     const incompletePhase =
         orderedPhases.find((phase) => {
@@ -95,6 +118,43 @@ function selectActivePhase(
 }
 
 
+function getPhaseProgress(
+    orderedPhases,
+    savedState
+) {
+    return orderedPhases.map((phase) => {
+        const phaseTasks =
+            getPhaseTasks(phase);
+
+        const completedCount =
+            phaseTasks.filter(
+                (task) =>
+                    savedState[task.id] === true
+            ).length;
+
+        return {
+            id:
+                phase.id,
+
+            number:
+                phase.number,
+
+            name:
+                phase.name,
+
+            taskCount:
+                phaseTasks.length,
+
+            completedCount,
+
+            isComplete:
+                phaseTasks.length > 0 &&
+                completedCount === phaseTasks.length
+        };
+    });
+}
+
+
 function buildDashboardDataFromPlan(plan) {
     if (
         !Array.isArray(plan.phases) ||
@@ -108,14 +168,37 @@ function buildDashboardDataFromPlan(plan) {
     const savedState =
         readPlanTaskState();
 
+    const orderedPhases =
+        getOrderedPhases(
+            plan.phases
+        );
+
     const activePhase =
         selectActivePhase(
-            plan.phases,
+            orderedPhases,
             savedState
         );
 
+    const selectedPhase =
+        orderedPhases.find(
+            (phase) =>
+                phase.id === selectedPhaseId
+        );
+
+    if (
+        selectedPhaseId &&
+        !selectedPhase
+    ) {
+        selectedPhaseId =
+            "";
+    }
+
+    const displayedPhase =
+        selectedPhase ??
+        activePhase;
+
     const phaseTasks =
-        getPhaseTasks(activePhase);
+        getPhaseTasks(displayedPhase);
 
     const incompleteTasks =
         phaseTasks.filter(
@@ -135,7 +218,7 @@ function buildDashboardDataFromPlan(plan) {
     }
 
     return {
-        currentPhase: {
+        activePhase: {
             id:
                 activePhase.id,
 
@@ -149,10 +232,30 @@ function buildDashboardDataFromPlan(plan) {
                 activePhase.goal
         },
 
+        currentPhase: {
+            id:
+                displayedPhase.id,
+
+            number:
+                displayedPhase.number,
+
+            name:
+                displayedPhase.name,
+
+            outcome:
+                displayedPhase.goal
+        },
+
+        phaseProgress:
+            getPhaseProgress(
+                orderedPhases,
+                savedState
+            ),
+
         weeklyObjective:
             incompleteTasks.length > 0
-                ? `Advance Phase ${activePhase.number} by completing and verifying the next priority work items.`
-                : `Verify that Phase ${activePhase.number} is complete and prepare the next project milestone.`,
+                ? `Advance Phase ${displayedPhase.number} by completing and verifying the next priority work items.`
+                : `Verify that Phase ${displayedPhase.number} is complete and prepare the next project milestone.`,
 
         weeklyTasks,
 
@@ -167,8 +270,13 @@ function buildDashboardDataFromPlan(plan) {
 }
 
 
-const dashboardData =
+let dashboardData =
     buildDashboardDataFromPlan(
+        projectPlan
+    );
+
+dashboardDataSignature =
+    createPlanSignature(
         projectPlan
     );
 
@@ -240,6 +348,20 @@ function cleanText(value) {
     return typeof value === "string"
         ? value.trim()
         : "";
+}
+
+
+function createPlanSignature(plan) {
+    try {
+        return JSON.stringify(plan);
+    } catch (error) {
+        console.error(
+            "Could not create project plan signature:",
+            error
+        );
+
+        return "";
+    }
 }
 
 
@@ -448,6 +570,101 @@ function getCurrentTask() {
    Current phase
    ========================================================= */
 
+function selectDisplayedPhase(phaseId) {
+    selectedPhaseId =
+        cleanText(phaseId);
+
+    refreshDashboardData();
+    renderDashboardContent();
+    updateLastUpdated();
+}
+
+
+function renderPhaseTabs(phaseTabsElement) {
+    if (
+        !phaseTabsElement ||
+        !Array.isArray(dashboardData.phaseProgress)
+    ) {
+        return;
+    }
+
+    phaseTabsElement.replaceChildren();
+
+    dashboardData.phaseProgress.forEach((phase) => {
+        const phaseButton =
+            document.createElement("button");
+
+        const isSelected =
+            phase.id === dashboardData.currentPhase.id;
+
+        const isActivePhase =
+            phase.id === dashboardData.activePhase.id;
+
+        phaseButton.type =
+            "button";
+
+        phaseButton.className =
+            "phase-tab";
+
+        phaseButton.classList.toggle(
+            "selected",
+            isSelected
+        );
+
+        phaseButton.classList.toggle(
+            "active-phase",
+            isActivePhase
+        );
+
+        phaseButton.classList.toggle(
+            "complete",
+            phase.isComplete
+        );
+
+        phaseButton.textContent =
+            phase.number;
+
+        phaseButton.title =
+            `Phase ${phase.number}: ${phase.name} (${phase.completedCount}/${phase.taskCount} complete)`;
+
+        phaseButton.setAttribute(
+            "role",
+            "tab"
+        );
+
+        phaseButton.setAttribute(
+            "aria-selected",
+            isSelected ? "true" : "false"
+        );
+
+        phaseButton.setAttribute(
+            "aria-label",
+            `View Phase ${phase.number}: ${phase.name}. ${phase.completedCount} of ${phase.taskCount} tasks complete.`
+        );
+
+        if (isSelected) {
+            phaseButton.setAttribute(
+                "aria-current",
+                "step"
+            );
+        }
+
+        phaseButton.addEventListener(
+            "click",
+            () => {
+                selectDisplayedPhase(
+                    phase.id
+                );
+            }
+        );
+
+        phaseTabsElement.appendChild(
+            phaseButton
+        );
+    });
+}
+
+
 function renderPhase() {
     const phaseNumberElement =
         document.getElementById("current-phase");
@@ -458,6 +675,9 @@ function renderPhase() {
     const phaseOutcomeElement =
         document.getElementById("phase-outcome");
 
+    const phaseTabsElement =
+        document.getElementById("phase-tabs");
+
     phaseNumberElement.textContent =
         `Phase ${dashboardData.currentPhase.number}`;
 
@@ -466,6 +686,10 @@ function renderPhase() {
 
     phaseOutcomeElement.textContent =
         dashboardData.currentPhase.outcome;
+
+    renderPhaseTabs(
+        phaseTabsElement
+    );
 }
 
 
@@ -586,8 +810,11 @@ function renderNextActions() {
                     checkbox.checked
                 );
 
-                updateCurrentTask();
-                renderBlockers();
+                refreshDashboardData();
+                renderDashboardContent({
+                    preserveNextActionsScroll:
+                        true
+                });
                 updateLastUpdated();
             }
         );
@@ -1040,9 +1267,72 @@ function isProvisionedBlockerCleared(
 }
 
 
-function getActiveBlockers() {
+function isBlockerResolvedByCompletedTask(
+    blocker,
+    savedTaskState
+) {
+    return (
+        cleanText(blocker.taskId) &&
+        savedTaskState[blocker.taskId] === true
+    );
+}
+
+
+function syncCompletedTaskBlockers() {
+    const savedTaskState =
+        getSavedTaskState();
+
     const blockerState =
         getSavedBlockerState();
+
+    let updatedBlockers =
+        false;
+
+    const clearedAt =
+        new Date().toISOString();
+
+    blockerState.manualBlockers =
+        blockerState.manualBlockers.map(
+            (manualBlocker) => {
+                if (
+                    manualBlocker.clearedAt ||
+                    !isBlockerResolvedByCompletedTask(
+                        manualBlocker,
+                        savedTaskState
+                    )
+                ) {
+                    return manualBlocker;
+                }
+
+                updatedBlockers =
+                    true;
+
+                return {
+                    ...manualBlocker,
+                    clearedAt
+                };
+            }
+        );
+
+    if (updatedBlockers) {
+        saveBlockerState(
+            blockerState
+        );
+    }
+
+    return {
+        blockerState,
+        savedTaskState
+    };
+}
+
+
+function getActiveBlockers() {
+    const {
+        blockerState,
+        savedTaskState
+    } =
+        syncCompletedTaskBlockers();
 
     const provisionedBlockers =
         [
@@ -1050,6 +1340,10 @@ function getActiveBlockers() {
             ...getSystemBlockers()
         ].filter(
             (blocker) =>
+                !isBlockerResolvedByCompletedTask(
+                    blocker,
+                    savedTaskState
+                ) &&
                 !isProvisionedBlockerCleared(
                     blocker,
                     blockerState
@@ -1060,7 +1354,11 @@ function getActiveBlockers() {
         blockerState.manualBlockers
             .filter(
                 (blocker) =>
-                    !blocker.clearedAt
+                    !blocker.clearedAt &&
+                    !isBlockerResolvedByCompletedTask(
+                        blocker,
+                        savedTaskState
+                    )
             )
             .map(createBlocker);
 
@@ -1137,6 +1435,267 @@ function clearBlocker(blocker) {
 
     saveBlockerState(
         blockerState
+    );
+}
+
+
+let activeBlockerInput =
+    null;
+
+
+function setActiveBlockerInput(inputElement) {
+    activeBlockerInput =
+        inputElement;
+}
+
+
+function getActiveBlockerInput(
+    blockerTitleInput,
+    blockerDetailInput
+) {
+    if (
+        activeBlockerInput === blockerTitleInput ||
+        activeBlockerInput === blockerDetailInput
+    ) {
+        return activeBlockerInput;
+    }
+
+    return blockerTitleInput;
+}
+
+
+function insertTextIntoInput(
+    inputElement,
+    text
+) {
+    const currentValue =
+        inputElement.value;
+
+    const selectionStart =
+        typeof inputElement.selectionStart === "number"
+            ? inputElement.selectionStart
+            : currentValue.length;
+
+    const selectionEnd =
+        typeof inputElement.selectionEnd === "number"
+            ? inputElement.selectionEnd
+            : selectionStart;
+
+    const nextValue =
+        `${currentValue.slice(0, selectionStart)}${text}${currentValue.slice(selectionEnd)}`;
+
+    inputElement.value =
+        nextValue.slice(
+            0,
+            inputElement.maxLength > 0
+                ? inputElement.maxLength
+                : nextValue.length
+        );
+
+    const nextCaretPosition =
+        Math.min(
+            selectionStart + text.length,
+            inputElement.value.length
+        );
+
+    inputElement.focus();
+    inputElement.setSelectionRange(
+        nextCaretPosition,
+        nextCaretPosition
+    );
+}
+
+
+function backspaceInput(inputElement) {
+    const currentValue =
+        inputElement.value;
+
+    const selectionStart =
+        typeof inputElement.selectionStart === "number"
+            ? inputElement.selectionStart
+            : currentValue.length;
+
+    const selectionEnd =
+        typeof inputElement.selectionEnd === "number"
+            ? inputElement.selectionEnd
+            : selectionStart;
+
+    if (
+        selectionStart === 0 &&
+        selectionEnd === 0
+    ) {
+        inputElement.focus();
+        return;
+    }
+
+    const deleteStart =
+        selectionStart === selectionEnd
+            ? Math.max(0, selectionStart - 1)
+            : selectionStart;
+
+    inputElement.value =
+        `${currentValue.slice(0, deleteStart)}${currentValue.slice(selectionEnd)}`;
+
+    inputElement.focus();
+    inputElement.setSelectionRange(
+        deleteStart,
+        deleteStart
+    );
+}
+
+
+function createKeyboardButton(
+    label,
+    value,
+    className = ""
+) {
+    const keyButton =
+        document.createElement("button");
+
+    keyButton.type =
+        "button";
+
+    keyButton.className =
+        `blocker-key ${className}`.trim();
+
+    keyButton.textContent =
+        label;
+
+    keyButton.dataset.value =
+        value;
+
+    return keyButton;
+}
+
+
+function initializeBlockerKeyboard(
+    blockerTitleInput,
+    blockerDetailInput
+) {
+    const keyboardToggle =
+        document.getElementById(
+            "blocker-keyboard-toggle"
+        );
+
+    const keyboardElement =
+        document.getElementById(
+            "blocker-keyboard"
+        );
+
+    if (
+        !keyboardToggle ||
+        !keyboardElement
+    ) {
+        return;
+    }
+
+    const keyboardKeys =
+        [
+            ..."ABCDEFGHIJ",
+            ..."KLMNOPQRST",
+            ..."UVWXYZ",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "0",
+            "-",
+            "/",
+            ".",
+            ":",
+            "Space",
+            "Back",
+            "Clear"
+        ];
+
+    keyboardElement.replaceChildren();
+
+    keyboardKeys.forEach((key) => {
+        const isSpace =
+            key === "Space";
+
+        const isBack =
+            key === "Back";
+
+        const isClear =
+            key === "Clear";
+
+        const keyButton =
+            createKeyboardButton(
+                key,
+                isSpace
+                    ? " "
+                    : key.toLowerCase(),
+                isSpace || isClear
+                    ? "blocker-key-extra-wide"
+                    : isBack
+                        ? "blocker-key-wide"
+                        : ""
+            );
+
+        keyButton.addEventListener(
+            "click",
+            () => {
+                const inputElement =
+                    getActiveBlockerInput(
+                        blockerTitleInput,
+                        blockerDetailInput
+                    );
+
+                if (isBack) {
+                    backspaceInput(
+                        inputElement
+                    );
+
+                    return;
+                }
+
+                if (isClear) {
+                    inputElement.value =
+                        "";
+
+                    inputElement.focus();
+                    return;
+                }
+
+                insertTextIntoInput(
+                    inputElement,
+                    keyButton.dataset.value
+                );
+            }
+        );
+
+        keyboardElement.appendChild(
+            keyButton
+        );
+    });
+
+    keyboardToggle.addEventListener(
+        "click",
+        () => {
+            const isExpanded =
+                keyboardToggle.getAttribute(
+                    "aria-expanded"
+                ) === "true";
+
+            keyboardToggle.setAttribute(
+                "aria-expanded",
+                isExpanded ? "false" : "true"
+            );
+
+            keyboardElement.hidden =
+                isExpanded;
+
+            getActiveBlockerInput(
+                blockerTitleInput,
+                blockerDetailInput
+            ).focus();
+        }
     );
 }
 
@@ -1335,19 +1894,58 @@ function renderBlockers() {
                 "blocker-clear-button";
 
             clearButton.textContent =
-                "Clear";
+                "Complete";
 
             clearButton.setAttribute(
                 "aria-label",
-                `Clear blocker: ${blocker.title}`
+                `Complete blocker: ${blocker.title}`
             );
 
-            clearButton.addEventListener(
-                "click",
+            const completeBlocker =
                 () => {
                     clearBlocker(blocker);
                     renderBlockers();
                     updateLastUpdated();
+                };
+
+            blockerItem.tabIndex =
+                0;
+
+            blockerItem.setAttribute(
+                "role",
+                "button"
+            );
+
+            blockerItem.setAttribute(
+                "aria-label",
+                `Complete blocker: ${blocker.title}`
+            );
+
+            blockerItem.addEventListener(
+                "click",
+                completeBlocker
+            );
+
+            blockerItem.addEventListener(
+                "keydown",
+                (event) => {
+                    if (
+                        event.key !== "Enter" &&
+                        event.key !== " "
+                    ) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    completeBlocker();
+                }
+            );
+
+            clearButton.addEventListener(
+                "click",
+                (event) => {
+                    event.stopPropagation();
+                    completeBlocker();
                 }
             );
 
@@ -1386,9 +1984,34 @@ function renderBlockers() {
 
 
 function initializeBlockerInput() {
+    const blockerDialog =
+        document.getElementById(
+            "blocker-dialog"
+        );
+
+    const blockerDialogTitle =
+        document.getElementById(
+            "blocker-dialog-title"
+        );
+
     const blockerForm =
         document.getElementById(
             "blocker-form"
+        );
+
+    const openBlockerDialogButton =
+        document.getElementById(
+            "open-blocker-dialog-button"
+        );
+
+    const closeBlockerDialogButton =
+        document.getElementById(
+            "close-blocker-dialog-button"
+        );
+
+    const cancelBlockerDialogButton =
+        document.getElementById(
+            "cancel-blocker-dialog-button"
         );
 
     const blockerTitleInput =
@@ -1407,7 +2030,11 @@ function initializeBlockerInput() {
         );
 
     if (
+        !blockerDialog ||
         !blockerForm ||
+        !openBlockerDialogButton ||
+        !closeBlockerDialogButton ||
+        !cancelBlockerDialogButton ||
         !blockerTitleInput ||
         !blockerDetailInput ||
         !blockCurrentTaskButton
@@ -1415,16 +2042,190 @@ function initializeBlockerInput() {
         return;
     }
 
+    let linkedBlockerTask =
+        null;
+
+    const resetBlockerDialog =
+        () => {
+            const keyboardToggle =
+                document.getElementById(
+                    "blocker-keyboard-toggle"
+                );
+
+            const keyboardElement =
+                document.getElementById(
+                    "blocker-keyboard"
+                );
+
+            linkedBlockerTask =
+                null;
+
+            blockerForm.reset();
+
+            if (
+                keyboardToggle &&
+                keyboardElement
+            ) {
+                keyboardToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                keyboardElement.hidden =
+                    true;
+            }
+        };
+
+    const closeBlockerDialog =
+        () => {
+            if (
+                typeof blockerDialog.close === "function" &&
+                blockerDialog.open
+            ) {
+                blockerDialog.close();
+                return;
+            }
+
+            blockerDialog.removeAttribute(
+                "open"
+            );
+
+            blockerDialog.hidden =
+                true;
+
+            resetBlockerDialog();
+        };
+
+    const openBlockerDialog =
+        (linkedTask = null) => {
+            const fallbackTitle =
+                linkedTask
+                    ? `Blocked: ${cleanText(linkedTask.title) || "Current task"}`
+                    : "";
+
+            resetBlockerDialog();
+
+            linkedBlockerTask =
+                linkedTask;
+
+            blockerTitleInput.value =
+                fallbackTitle;
+
+            if (blockerDialogTitle) {
+                blockerDialogTitle.textContent =
+                    linkedTask
+                        ? "Block current task"
+                        : "Add blocker";
+            }
+
+            if (typeof blockerDialog.showModal === "function") {
+                if (!blockerDialog.open) {
+                    blockerDialog.showModal();
+                }
+            } else {
+                blockerDialog.hidden =
+                    false;
+
+                blockerDialog.setAttribute(
+                    "open",
+                    ""
+                );
+            }
+
+            window.requestAnimationFrame(
+                () => {
+                    setActiveBlockerInput(
+                        blockerTitleInput
+                    );
+
+                    blockerTitleInput.focus();
+
+                    if (fallbackTitle) {
+                        blockerTitleInput.select();
+                    }
+                }
+            );
+        };
+
+    [
+        blockerTitleInput,
+        blockerDetailInput
+    ].forEach((inputElement) => {
+        inputElement.addEventListener(
+            "focus",
+            () => {
+                setActiveBlockerInput(
+                    inputElement
+                );
+            }
+        );
+
+        inputElement.addEventListener(
+            "pointerdown",
+            () => {
+                setActiveBlockerInput(
+                    inputElement
+                );
+            }
+        );
+    });
+
+    setActiveBlockerInput(
+        blockerTitleInput
+    );
+
+    initializeBlockerKeyboard(
+        blockerTitleInput,
+        blockerDetailInput
+    );
+
+    openBlockerDialogButton.addEventListener(
+        "click",
+        () => {
+            openBlockerDialog();
+        }
+    );
+
+    closeBlockerDialogButton.addEventListener(
+        "click",
+        closeBlockerDialog
+    );
+
+    cancelBlockerDialogButton.addEventListener(
+        "click",
+        closeBlockerDialog
+    );
+
+    blockerDialog.addEventListener(
+        "click",
+        (event) => {
+            if (event.target === blockerDialog) {
+                closeBlockerDialog();
+            }
+        }
+    );
+
+    blockerDialog.addEventListener(
+        "close",
+        resetBlockerDialog
+    );
+
     blockerForm.addEventListener(
         "submit",
         (event) => {
             event.preventDefault();
 
+            const fallbackTitle =
+                linkedBlockerTask
+                    ? `Blocked: ${cleanText(linkedBlockerTask.title) || "Current task"}`
+                    : "";
+
             const addedBlocker =
                 addManualBlocker(
-                    blockerTitleInput.value,
+                    cleanText(blockerTitleInput.value) ||
+                    fallbackTitle,
                     blockerDetailInput.value,
-                    null
+                    linkedBlockerTask
                 );
 
             if (!addedBlocker) {
@@ -1432,7 +2233,7 @@ function initializeBlockerInput() {
                 return;
             }
 
-            blockerForm.reset();
+            closeBlockerDialog();
             renderBlockers();
             updateLastUpdated();
         }
@@ -1448,23 +2249,9 @@ function initializeBlockerInput() {
                 return;
             }
 
-            const fallbackTitle =
-                `Blocked: ${cleanText(currentTask.title) || "Current task"}`;
-
-            const addedBlocker =
-                addManualBlocker(
-                    cleanText(blockerTitleInput.value) || fallbackTitle,
-                    blockerDetailInput.value,
-                    currentTask
-                );
-
-            if (!addedBlocker) {
-                return;
-            }
-
-            blockerForm.reset();
-            renderBlockers();
-            updateLastUpdated();
+            openBlockerDialog(
+                currentTask
+            );
         }
     );
 }
@@ -1521,36 +2308,250 @@ function updateLastUpdated() {
         `Last updated: ${new Date().toLocaleTimeString()}`;
 }
 
+
+function refreshDashboardData() {
+    dashboardData =
+        buildDashboardDataFromPlan(
+            projectPlan
+        );
+
+    dashboardDataSignature =
+        createPlanSignature(
+            projectPlan
+        );
+}
+
+
+function renderDashboardContent(options = {}) {
+    const nextActionsCard =
+        document.querySelector(
+            ".next-actions-card"
+        );
+
+    const nextActionsScrollTop =
+        options.preserveNextActionsScroll &&
+        nextActionsCard
+            ? nextActionsCard.scrollTop
+            : 0;
+
+    renderPhase();
+    renderWeeklyTasks();
+    renderNextActions();
+    updateCurrentTask();
+    renderBlockers();
+
+    if (
+        options.preserveNextActionsScroll &&
+        nextActionsCard
+    ) {
+        nextActionsCard.scrollTop =
+            nextActionsScrollTop;
+    }
+}
+
+
+function parseProjectPlanScript(scriptText) {
+    const assignmentText =
+        "window.projectPlan =";
+
+    const assignmentIndex =
+        scriptText.indexOf(
+            assignmentText
+        );
+
+    if (assignmentIndex < 0) {
+        throw new Error(
+            "dashboard-data.js does not assign window.projectPlan."
+        );
+    }
+
+    const planJsonText =
+        scriptText
+            .slice(
+                assignmentIndex +
+                assignmentText.length
+            )
+            .trim()
+            .replace(/;\s*$/, "");
+
+    const parsedPlan =
+        JSON.parse(
+            planJsonText
+        );
+
+    if (
+        !isPlainObject(parsedPlan) ||
+        !Array.isArray(parsedPlan.phases)
+    ) {
+        throw new Error(
+            "dashboard-data.js did not contain a valid project plan."
+        );
+    }
+
+    return parsedPlan;
+}
+
+
+async function refreshProjectPlanFromDisk() {
+    if (!window.fetch) {
+        dataRefreshFailureCount +=
+            1;
+
+        return;
+    }
+
+    try {
+        const response =
+            await fetch(
+                `dashboard-data.js?refresh=${Date.now()}`,
+                {
+                    cache:
+                        "no-store"
+                }
+            );
+
+        if (!response.ok) {
+            throw new Error(
+                `Could not refresh dashboard data: ${response.status}`
+            );
+        }
+
+        const refreshedPlan =
+            parseProjectPlanScript(
+                await response.text()
+            );
+
+        const refreshedSignature =
+            createPlanSignature(
+                refreshedPlan
+            );
+
+        hasSuccessfulDataRefresh =
+            true;
+
+        dataRefreshFailureCount =
+            0;
+
+        if (
+            refreshedSignature ===
+            dashboardDataSignature
+        ) {
+            return;
+        }
+
+        projectPlan =
+            refreshedPlan;
+
+        window.projectPlan =
+            refreshedPlan;
+
+        refreshDashboardData();
+        renderDashboardContent({
+            preserveNextActionsScroll:
+                true
+        });
+        updateLastUpdated();
+    } catch (error) {
+        dataRefreshFailureCount +=
+            1;
+
+        console.warn(
+            "Soft dashboard data refresh failed:",
+            error
+        );
+    }
+}
+
+
+function startDashboardSelfUpdate() {
+    window.setInterval(
+        refreshProjectPlanFromDisk,
+        dataRefreshIntervalMs
+    );
+
+    window.setInterval(
+        () => {
+            if (
+                hasSuccessfulDataRefresh ||
+                dataRefreshFailureCount === 0
+            ) {
+                return;
+            }
+
+            window.location.reload();
+        },
+        fullReloadFallbackIntervalMs
+    );
+}
+
 /* =========================================================
    Wallpaper Engine panel scrolling
    ========================================================= */
 
 function enablePanelScrolling() {
-    const scrollablePanels =
-        document.querySelectorAll(
-            ".next-actions-card, .current-task-card, .blocker-panel"
-        );
+    const scrollablePanelSelector =
+        ".next-actions-card, .current-task-card, .blocker-panel, .summary-grid-two-column, .implementation-grid";
 
-    scrollablePanels.forEach((panel) => {
+    document.addEventListener(
+        "wheel",
+        (event) => {
+            if (!(event.target instanceof Element)) {
+                return;
+            }
+
+            const panel =
+                event.target.closest(
+                    scrollablePanelSelector
+                );
+
+            if (!panel) {
+                return;
+            }
+
+            const canScroll =
+                panel.scrollHeight >
+                panel.clientHeight;
+
+            if (!canScroll) {
+                return;
+            }
+
+            const previousScrollTop =
+                panel.scrollTop;
+
+            panel.scrollTop +=
+                event.deltaY;
+
+            if (
+                panel.scrollTop ===
+                previousScrollTop
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+        },
+        {
+            passive:
+                false,
+
+            capture:
+                true
+        }
+    );
+
+    document.querySelectorAll(
+        scrollablePanelSelector
+    ).forEach((panel) => {
         panel.addEventListener(
             "wheel",
             (event) => {
-                const canScroll =
-                    panel.scrollHeight >
-                    panel.clientHeight;
-
-                if (!canScroll) {
-                    return;
-                }
-
-                event.preventDefault();
                 event.stopPropagation();
-
-                panel.scrollTop +=
-                    event.deltaY;
             },
             {
-                passive: false
+                passive:
+                    true
             }
         );
     });
@@ -1561,14 +2562,11 @@ function enablePanelScrolling() {
    ========================================================= */
 
 function initializeDashboard() {
-    renderPhase();
-    renderWeeklyTasks();
-    renderNextActions();
-    updateCurrentTask();
+    renderDashboardContent();
     initializeBlockerInput();
-    renderBlockers();
     updateClock();
     updateLastUpdated();
+    startDashboardSelfUpdate();
 
     window.setInterval(
         updateClock,
