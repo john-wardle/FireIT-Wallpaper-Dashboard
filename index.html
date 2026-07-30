@@ -253,14 +253,6 @@
 
             <div class="blocker-action-row">
                 <button
-                    id="open-blocker-dialog-button"
-                    type="button"
-                    class="blocker-add-button"
-                >
-                    + Add
-                </button>
-
-                <button
                     id="block-current-task-button"
                     type="button"
                     class="blocker-secondary-button"
@@ -268,104 +260,6 @@
                     Block task
                 </button>
             </div>
-
-            <dialog
-                id="blocker-dialog"
-                class="blocker-dialog"
-                aria-labelledby="blocker-dialog-title"
-            >
-                <form
-                    id="blocker-form"
-                    class="blocker-form"
-                    autocomplete="off"
-                >
-                    <div class="blocker-dialog-heading">
-                        <div>
-                            <p class="card-label">
-                                New Blocker
-                            </p>
-
-                            <h3 id="blocker-dialog-title">
-                                Add blocker
-                            </h3>
-                        </div>
-
-                        <button
-                            id="close-blocker-dialog-button"
-                            type="button"
-                            class="blocker-dialog-close"
-                            aria-label="Close blocker dialog"
-                        >
-                            &times;
-                        </button>
-                    </div>
-
-                    <label
-                        class="visually-hidden"
-                        for="blocker-title-input"
-                    >
-                        Blocker title
-                    </label>
-
-                    <input
-                        id="blocker-title-input"
-                        name="blocker-title"
-                        type="text"
-                        maxlength="120"
-                        inputmode="text"
-                        placeholder="Blocker title"
-                    >
-
-                    <label
-                        class="visually-hidden"
-                        for="blocker-detail-input"
-                    >
-                        Blocker detail
-                    </label>
-
-                    <textarea
-                        id="blocker-detail-input"
-                        name="blocker-detail"
-                        rows="3"
-                        maxlength="260"
-                        inputmode="text"
-                        placeholder="Optional detail"
-                    ></textarea>
-
-                    <div class="blocker-dialog-actions">
-                        <button
-                            id="blocker-keyboard-toggle"
-                            type="button"
-                            class="blocker-secondary-button blocker-keyboard-toggle"
-                            aria-expanded="false"
-                            aria-controls="blocker-keyboard"
-                        >
-                            ABC
-                        </button>
-
-                        <button
-                            id="cancel-blocker-dialog-button"
-                            type="button"
-                            class="blocker-secondary-button"
-                        >
-                            Cancel
-                        </button>
-
-                        <button
-                            type="submit"
-                            class="blocker-add-button"
-                        >
-                            Add blocker
-                        </button>
-                    </div>
-
-                    <div
-                        id="blocker-keyboard"
-                        class="blocker-keyboard"
-                        hidden
-                    ></div>
-                </form>
-            </dialog>
 
             <div id="blocker-list" class="blocker-list">
                 <p class="empty-message">

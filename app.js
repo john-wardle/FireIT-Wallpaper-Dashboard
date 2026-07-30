@@ -84,6 +84,14 @@ function getPhaseTasks(phase) {
 }
 
 
+function isTaskComplete(task, savedState) {
+    return (
+        task?.completed === true ||
+        savedState[task.id] === true
+    );
+}
+
+
 function getOrderedPhases(phases) {
     return [...phases].sort(
         (firstPhase, secondPhase) =>
@@ -107,7 +115,7 @@ function selectActivePhase(
 
             return phaseTasks.some(
                 (task) =>
-                    savedState[task.id] !== true
+                    !isTaskComplete(task, savedState)
             );
         });
 
@@ -129,7 +137,7 @@ function getPhaseProgress(
         const completedCount =
             phaseTasks.filter(
                 (task) =>
-                    savedState[task.id] === true
+                    isTaskComplete(task, savedState)
             ).length;
 
         return {
@@ -203,7 +211,7 @@ function buildDashboardDataFromPlan(plan) {
     const incompleteTasks =
         phaseTasks.filter(
             (task) =>
-                savedState[task.id] !== true
+                !isTaskComplete(task, savedState)
         );
 
     const weeklyTasks =
@@ -559,7 +567,7 @@ function getCurrentTask() {
     return (
         dashboardData.tasks.find(
             (task) =>
-                savedState[task.id] !== true
+                !isTaskComplete(task, savedState)
         ) ??
         null
     );
@@ -742,10 +750,25 @@ function renderNextActions() {
     const savedState =
         getSavedTaskState();
 
+    const activeBlockers =
+        getActiveBlockers();
+
+    const blockedTaskIds =
+        new Set(
+            activeBlockers
+                .map((blocker) =>
+                    cleanText(blocker.taskId)
+                )
+                .filter(Boolean)
+        );
+
     taskListElement.replaceChildren();
 
     dashboardData.tasks.forEach((task) => {
         const taskItem =
+            document.createElement("div");
+
+        const taskToggle =
             document.createElement("label");
 
         const checkbox =
@@ -760,8 +783,16 @@ function renderNextActions() {
         const taskInstruction =
             document.createElement("p");
 
+        const blockTaskButton =
+            document.createElement("button");
+
         const isCompleted =
-            savedState[task.id] === true;
+            isTaskComplete(task, savedState);
+
+        const isBlocked =
+            blockedTaskIds.has(
+                cleanText(task.id)
+            );
 
         taskItem.className =
             "task-item";
@@ -770,6 +801,9 @@ function renderNextActions() {
             "completed",
             isCompleted
         );
+
+        taskToggle.className =
+            "task-toggle";
 
         checkbox.type =
             "checkbox";
@@ -797,6 +831,35 @@ function renderNextActions() {
         taskInstruction.textContent =
             task.instruction;
 
+        blockTaskButton.type =
+            "button";
+
+        blockTaskButton.className =
+            "task-block-button";
+
+        blockTaskButton.classList.toggle(
+            "blocked",
+            isBlocked
+        );
+
+        blockTaskButton.textContent =
+            "!";
+
+        blockTaskButton.disabled =
+            isBlocked;
+
+        blockTaskButton.title =
+            isBlocked
+                ? "Task is already in blockers"
+                : "Add this task to blockers";
+
+        blockTaskButton.setAttribute(
+            "aria-label",
+            isBlocked
+                ? `${task.title} is already in blockers`
+                : `Add blocker for ${task.title}`
+        );
+
         checkbox.addEventListener(
             "change",
             () => {
@@ -819,14 +882,41 @@ function renderNextActions() {
             }
         );
 
+        blockTaskButton.addEventListener(
+            "click",
+            (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const addedBlocker =
+                    addTaskBlocker(task);
+
+                if (!addedBlocker) {
+                    return;
+                }
+
+                refreshDashboardData();
+                renderDashboardContent({
+                    preserveNextActionsScroll:
+                        true
+                });
+                updateLastUpdated();
+            }
+        );
+
         taskContent.append(
             taskTitle,
             taskInstruction
         );
 
-        taskItem.append(
+        taskToggle.append(
             checkbox,
             taskContent
+        );
+
+        taskItem.append(
+            taskToggle,
+            blockTaskButton
         );
 
         taskListElement.appendChild(taskItem);
@@ -1271,9 +1361,26 @@ function isBlockerResolvedByCompletedTask(
     blocker,
     savedTaskState
 ) {
+    const taskId =
+        cleanText(blocker.taskId);
+
+    if (!taskId) {
+        return false;
+    }
+
+    const planTask =
+        getAllPlanTasks(projectPlan).find(
+            (task) =>
+                cleanText(task.id) === taskId
+        );
+
     return (
-        cleanText(blocker.taskId) &&
-        savedTaskState[blocker.taskId] === true
+        (planTask &&
+            isTaskComplete(
+                planTask,
+                savedTaskState
+            )) ||
+        savedTaskState[taskId] === true
     );
 }
 
@@ -1439,267 +1546,6 @@ function clearBlocker(blocker) {
 }
 
 
-let activeBlockerInput =
-    null;
-
-
-function setActiveBlockerInput(inputElement) {
-    activeBlockerInput =
-        inputElement;
-}
-
-
-function getActiveBlockerInput(
-    blockerTitleInput,
-    blockerDetailInput
-) {
-    if (
-        activeBlockerInput === blockerTitleInput ||
-        activeBlockerInput === blockerDetailInput
-    ) {
-        return activeBlockerInput;
-    }
-
-    return blockerTitleInput;
-}
-
-
-function insertTextIntoInput(
-    inputElement,
-    text
-) {
-    const currentValue =
-        inputElement.value;
-
-    const selectionStart =
-        typeof inputElement.selectionStart === "number"
-            ? inputElement.selectionStart
-            : currentValue.length;
-
-    const selectionEnd =
-        typeof inputElement.selectionEnd === "number"
-            ? inputElement.selectionEnd
-            : selectionStart;
-
-    const nextValue =
-        `${currentValue.slice(0, selectionStart)}${text}${currentValue.slice(selectionEnd)}`;
-
-    inputElement.value =
-        nextValue.slice(
-            0,
-            inputElement.maxLength > 0
-                ? inputElement.maxLength
-                : nextValue.length
-        );
-
-    const nextCaretPosition =
-        Math.min(
-            selectionStart + text.length,
-            inputElement.value.length
-        );
-
-    inputElement.focus();
-    inputElement.setSelectionRange(
-        nextCaretPosition,
-        nextCaretPosition
-    );
-}
-
-
-function backspaceInput(inputElement) {
-    const currentValue =
-        inputElement.value;
-
-    const selectionStart =
-        typeof inputElement.selectionStart === "number"
-            ? inputElement.selectionStart
-            : currentValue.length;
-
-    const selectionEnd =
-        typeof inputElement.selectionEnd === "number"
-            ? inputElement.selectionEnd
-            : selectionStart;
-
-    if (
-        selectionStart === 0 &&
-        selectionEnd === 0
-    ) {
-        inputElement.focus();
-        return;
-    }
-
-    const deleteStart =
-        selectionStart === selectionEnd
-            ? Math.max(0, selectionStart - 1)
-            : selectionStart;
-
-    inputElement.value =
-        `${currentValue.slice(0, deleteStart)}${currentValue.slice(selectionEnd)}`;
-
-    inputElement.focus();
-    inputElement.setSelectionRange(
-        deleteStart,
-        deleteStart
-    );
-}
-
-
-function createKeyboardButton(
-    label,
-    value,
-    className = ""
-) {
-    const keyButton =
-        document.createElement("button");
-
-    keyButton.type =
-        "button";
-
-    keyButton.className =
-        `blocker-key ${className}`.trim();
-
-    keyButton.textContent =
-        label;
-
-    keyButton.dataset.value =
-        value;
-
-    return keyButton;
-}
-
-
-function initializeBlockerKeyboard(
-    blockerTitleInput,
-    blockerDetailInput
-) {
-    const keyboardToggle =
-        document.getElementById(
-            "blocker-keyboard-toggle"
-        );
-
-    const keyboardElement =
-        document.getElementById(
-            "blocker-keyboard"
-        );
-
-    if (
-        !keyboardToggle ||
-        !keyboardElement
-    ) {
-        return;
-    }
-
-    const keyboardKeys =
-        [
-            ..."ABCDEFGHIJ",
-            ..."KLMNOPQRST",
-            ..."UVWXYZ",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "0",
-            "-",
-            "/",
-            ".",
-            ":",
-            "Space",
-            "Back",
-            "Clear"
-        ];
-
-    keyboardElement.replaceChildren();
-
-    keyboardKeys.forEach((key) => {
-        const isSpace =
-            key === "Space";
-
-        const isBack =
-            key === "Back";
-
-        const isClear =
-            key === "Clear";
-
-        const keyButton =
-            createKeyboardButton(
-                key,
-                isSpace
-                    ? " "
-                    : key.toLowerCase(),
-                isSpace || isClear
-                    ? "blocker-key-extra-wide"
-                    : isBack
-                        ? "blocker-key-wide"
-                        : ""
-            );
-
-        keyButton.addEventListener(
-            "click",
-            () => {
-                const inputElement =
-                    getActiveBlockerInput(
-                        blockerTitleInput,
-                        blockerDetailInput
-                    );
-
-                if (isBack) {
-                    backspaceInput(
-                        inputElement
-                    );
-
-                    return;
-                }
-
-                if (isClear) {
-                    inputElement.value =
-                        "";
-
-                    inputElement.focus();
-                    return;
-                }
-
-                insertTextIntoInput(
-                    inputElement,
-                    keyButton.dataset.value
-                );
-            }
-        );
-
-        keyboardElement.appendChild(
-            keyButton
-        );
-    });
-
-    keyboardToggle.addEventListener(
-        "click",
-        () => {
-            const isExpanded =
-                keyboardToggle.getAttribute(
-                    "aria-expanded"
-                ) === "true";
-
-            keyboardToggle.setAttribute(
-                "aria-expanded",
-                isExpanded ? "false" : "true"
-            );
-
-            keyboardElement.hidden =
-                isExpanded;
-
-            getActiveBlockerInput(
-                blockerTitleInput,
-                blockerDetailInput
-            ).focus();
-        }
-    );
-}
-
-
 function addManualBlocker(
     title,
     detail,
@@ -1762,6 +1608,43 @@ function addManualBlocker(
 }
 
 
+function hasActiveTaskBlocker(
+    task,
+    activeBlockers = getActiveBlockers()
+) {
+    const taskId =
+        cleanText(task?.id);
+
+    return (
+        Boolean(taskId) &&
+        activeBlockers.some(
+            (blocker) =>
+                cleanText(blocker.taskId) === taskId
+        )
+    );
+}
+
+
+function addTaskBlocker(task) {
+    const taskTitle =
+        cleanText(task?.title);
+
+    if (
+        !task ||
+        !taskTitle ||
+        hasActiveTaskBlocker(task)
+    ) {
+        return false;
+    }
+
+    return addManualBlocker(
+        `Blocked: ${taskTitle}`,
+        "Added from Implementation Sequence.",
+        task
+    );
+}
+
+
 function updateBlockerControls() {
     const blockCurrentTaskButton =
         document.getElementById(
@@ -1775,12 +1658,21 @@ function updateBlockerControls() {
     const currentTask =
         getCurrentTask();
 
+    const currentTaskBlocked =
+        currentTask &&
+        hasActiveTaskBlocker(
+            currentTask
+        );
+
     blockCurrentTaskButton.disabled =
-        !currentTask;
+        !currentTask ||
+        currentTaskBlocked;
 
     blockCurrentTaskButton.title =
         currentTask
-            ? `Block current task: ${cleanText(currentTask.title) || "Untitled task"}`
+            ? currentTaskBlocked
+                ? "Current task is already in blockers"
+                : `Block current task: ${cleanText(currentTask.title) || "Untitled task"}`
             : "No current task to block";
 }
 
@@ -1984,260 +1876,14 @@ function renderBlockers() {
 
 
 function initializeBlockerInput() {
-    const blockerDialog =
-        document.getElementById(
-            "blocker-dialog"
-        );
-
-    const blockerDialogTitle =
-        document.getElementById(
-            "blocker-dialog-title"
-        );
-
-    const blockerForm =
-        document.getElementById(
-            "blocker-form"
-        );
-
-    const openBlockerDialogButton =
-        document.getElementById(
-            "open-blocker-dialog-button"
-        );
-
-    const closeBlockerDialogButton =
-        document.getElementById(
-            "close-blocker-dialog-button"
-        );
-
-    const cancelBlockerDialogButton =
-        document.getElementById(
-            "cancel-blocker-dialog-button"
-        );
-
-    const blockerTitleInput =
-        document.getElementById(
-            "blocker-title-input"
-        );
-
-    const blockerDetailInput =
-        document.getElementById(
-            "blocker-detail-input"
-        );
-
     const blockCurrentTaskButton =
         document.getElementById(
             "block-current-task-button"
         );
 
-    if (
-        !blockerDialog ||
-        !blockerForm ||
-        !openBlockerDialogButton ||
-        !closeBlockerDialogButton ||
-        !cancelBlockerDialogButton ||
-        !blockerTitleInput ||
-        !blockerDetailInput ||
-        !blockCurrentTaskButton
-    ) {
+    if (!blockCurrentTaskButton) {
         return;
     }
-
-    let linkedBlockerTask =
-        null;
-
-    const resetBlockerDialog =
-        () => {
-            const keyboardToggle =
-                document.getElementById(
-                    "blocker-keyboard-toggle"
-                );
-
-            const keyboardElement =
-                document.getElementById(
-                    "blocker-keyboard"
-                );
-
-            linkedBlockerTask =
-                null;
-
-            blockerForm.reset();
-
-            if (
-                keyboardToggle &&
-                keyboardElement
-            ) {
-                keyboardToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                keyboardElement.hidden =
-                    true;
-            }
-        };
-
-    const closeBlockerDialog =
-        () => {
-            if (
-                typeof blockerDialog.close === "function" &&
-                blockerDialog.open
-            ) {
-                blockerDialog.close();
-                return;
-            }
-
-            blockerDialog.removeAttribute(
-                "open"
-            );
-
-            blockerDialog.hidden =
-                true;
-
-            resetBlockerDialog();
-        };
-
-    const openBlockerDialog =
-        (linkedTask = null) => {
-            const fallbackTitle =
-                linkedTask
-                    ? `Blocked: ${cleanText(linkedTask.title) || "Current task"}`
-                    : "";
-
-            resetBlockerDialog();
-
-            linkedBlockerTask =
-                linkedTask;
-
-            blockerTitleInput.value =
-                fallbackTitle;
-
-            if (blockerDialogTitle) {
-                blockerDialogTitle.textContent =
-                    linkedTask
-                        ? "Block current task"
-                        : "Add blocker";
-            }
-
-            if (typeof blockerDialog.showModal === "function") {
-                if (!blockerDialog.open) {
-                    blockerDialog.showModal();
-                }
-            } else {
-                blockerDialog.hidden =
-                    false;
-
-                blockerDialog.setAttribute(
-                    "open",
-                    ""
-                );
-            }
-
-            window.requestAnimationFrame(
-                () => {
-                    setActiveBlockerInput(
-                        blockerTitleInput
-                    );
-
-                    blockerTitleInput.focus();
-
-                    if (fallbackTitle) {
-                        blockerTitleInput.select();
-                    }
-                }
-            );
-        };
-
-    [
-        blockerTitleInput,
-        blockerDetailInput
-    ].forEach((inputElement) => {
-        inputElement.addEventListener(
-            "focus",
-            () => {
-                setActiveBlockerInput(
-                    inputElement
-                );
-            }
-        );
-
-        inputElement.addEventListener(
-            "pointerdown",
-            () => {
-                setActiveBlockerInput(
-                    inputElement
-                );
-            }
-        );
-    });
-
-    setActiveBlockerInput(
-        blockerTitleInput
-    );
-
-    initializeBlockerKeyboard(
-        blockerTitleInput,
-        blockerDetailInput
-    );
-
-    openBlockerDialogButton.addEventListener(
-        "click",
-        () => {
-            openBlockerDialog();
-        }
-    );
-
-    closeBlockerDialogButton.addEventListener(
-        "click",
-        closeBlockerDialog
-    );
-
-    cancelBlockerDialogButton.addEventListener(
-        "click",
-        closeBlockerDialog
-    );
-
-    blockerDialog.addEventListener(
-        "click",
-        (event) => {
-            if (event.target === blockerDialog) {
-                closeBlockerDialog();
-            }
-        }
-    );
-
-    blockerDialog.addEventListener(
-        "close",
-        resetBlockerDialog
-    );
-
-    blockerForm.addEventListener(
-        "submit",
-        (event) => {
-            event.preventDefault();
-
-            const fallbackTitle =
-                linkedBlockerTask
-                    ? `Blocked: ${cleanText(linkedBlockerTask.title) || "Current task"}`
-                    : "";
-
-            const addedBlocker =
-                addManualBlocker(
-                    cleanText(blockerTitleInput.value) ||
-                    fallbackTitle,
-                    blockerDetailInput.value,
-                    linkedBlockerTask
-                );
-
-            if (!addedBlocker) {
-                blockerTitleInput.focus();
-                return;
-            }
-
-            closeBlockerDialog();
-            renderBlockers();
-            updateLastUpdated();
-        }
-    );
 
     blockCurrentTaskButton.addEventListener(
         "click",
@@ -2249,9 +1895,21 @@ function initializeBlockerInput() {
                 return;
             }
 
-            openBlockerDialog(
-                currentTask
-            );
+            const addedBlocker =
+                addTaskBlocker(
+                    currentTask
+                );
+
+            if (!addedBlocker) {
+                return;
+            }
+
+            refreshDashboardData();
+            renderDashboardContent({
+                preserveNextActionsScroll:
+                    true
+            });
+            updateLastUpdated();
         }
     );
 }

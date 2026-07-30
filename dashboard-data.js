@@ -7,7 +7,7 @@
     C:\Users\Johnw\Projects\FireITManager\PROJECT_DASHBOARD.json
 
     Generated:
-    2026-07-29T04:32:03-07:00
+    2026-07-30T04:54:55-07:00
 
     Run build-dashboard-data.ps1 after changing the project JSON.
 */
@@ -34,8 +34,9 @@ window.projectPlan = {
     "taskSelection": "first-incomplete-task-in-active-phase",
     "autoAdvancePhase": true,
     "weeklyTaskSource": "first-three-incomplete-tasks-in-active-phase",
-    "completionStateStorage": "browser-local-storage",
-    "requireVerificationBeforeCompletion": true
+    "completionStateStorage": "project-dashboard-data plus browser-local-storage",
+    "requireVerificationBeforeCompletion": true,
+    "authoritativeCompletionSource": "PROJECT_DASHBOARD.json completed flags"
   },
   "phases": [
     {
@@ -59,7 +60,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p1-keep-current-github-repository-clean-and-committed-after-each-meaningful-change",
@@ -73,7 +75,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p1-maintain-passing-tests-before-making-large-changes",
@@ -87,7 +90,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p1-document-current-screens-and-workflows-with-screenshots",
@@ -101,7 +105,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p1-identify-which-prototype-features-must-exist-in-the-future-c-version",
@@ -115,7 +120,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p1-identify-which-prototype-features-are-temporary-and-can-be-discarded-later",
@@ -129,7 +135,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p1-avoid-adding-large-new-systems-to-the-python-app-unless-they-clarify-the-product",
@@ -143,7 +150,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -151,11 +159,13 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-1-stabilize-the-current-python-prototype-done-the-prototype-can-demonstrate-incident-details-camp-operations-inventory-network-views-reports-and-validation",
-          "title": "The prototype can demonstrate incident details, camp operations, inventory, network views, reports, and validation."
+          "title": "The prototype can demonstrate incident details, camp operations, inventory, network views, reports, and validation.",
+          "completed": true
         },
         {
           "id": "phase-1-stabilize-the-current-python-prototype-done-the-current-workflow-is-documented-well-enough-to-rebuild-intentionally-in-another-stack",
-          "title": "The current workflow is documented well enough to rebuild intentionally in another stack."
+          "title": "The current workflow is documented well enough to rebuild intentionally in another stack.",
+          "completed": true
         }
       ]
     },
@@ -180,7 +190,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-what-each-role-can-view",
@@ -194,7 +205,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-what-each-role-can-edit",
@@ -208,7 +220,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-the-normal-daily-itss-workflow",
@@ -222,7 +235,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-the-initial-incident-setup-workflow",
@@ -236,7 +250,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-demobilization-and-closeout-workflow",
@@ -250,7 +265,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-how-users-work-when-disconnected-from-the-local-network",
@@ -264,7 +280,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-what-must-be-printable-for-command-staff",
@@ -278,7 +295,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-what-must-be-available-on-phonetablet-in-the-field",
@@ -292,7 +310,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p2-define-what-is-considered-official-incident-record-data",
@@ -306,7 +325,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -314,11 +334,13 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-2-define-the-incident-operating-model-done-a-written-workflow-exists-for-setup-daily-operations-troubleshooting-reporting-and-closeout",
-          "title": "A written workflow exists for setup, daily operations, troubleshooting, reporting, and closeout."
+          "title": "A written workflow exists for setup, daily operations, troubleshooting, reporting, and closeout.",
+          "completed": true
         },
         {
           "id": "phase-2-define-the-incident-operating-model-done-user-permissions-are-clear-enough-to-design-screens-and-database-rules",
-          "title": "User permissions are clear enough to design screens and database rules."
+          "title": "User permissions are clear enough to design screens and database rules.",
+          "completed": true
         }
       ]
     },
@@ -343,7 +365,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-camp",
@@ -357,7 +380,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-building-location",
@@ -371,7 +395,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-person",
@@ -385,7 +410,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-device",
@@ -399,7 +425,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-asset",
@@ -413,7 +440,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-network",
@@ -427,7 +455,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-physical-link",
@@ -441,7 +470,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-virtual-link",
@@ -455,7 +485,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-service",
@@ -469,7 +500,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-vlan-subnet",
@@ -483,7 +515,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-ip-address-assignment",
@@ -497,7 +530,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-wireless-link",
@@ -511,7 +545,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-satellite-wan-link",
@@ -525,7 +560,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-link-state-history",
@@ -539,7 +575,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-checklist-template",
@@ -553,7 +590,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-checklist-run-completed-checklist",
@@ -567,7 +605,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-attachment-photo-note",
@@ -581,7 +620,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-define-audit-event",
@@ -595,7 +635,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         },
@@ -614,7 +655,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-what-fields-are-optional",
@@ -628,7 +670,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-what-values-are-controlled-lists",
@@ -642,7 +685,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-what-values-can-be-free-text",
@@ -656,7 +700,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-what-records-can-be-archived-instead-of-deleted",
@@ -670,7 +715,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-what-changes-must-create-audit-history",
@@ -684,7 +730,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p3-what-objects-can-be-created-from-the-mobile-tool",
@@ -698,7 +745,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -706,11 +754,13 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-3-define-core-data-model-done-the-model-can-represent-a-real-camp-network-not-just-a-demo",
-          "title": "The model can represent a real camp network, not just a demo."
+          "title": "The model can represent a real camp network, not just a demo.",
+          "completed": true
         },
         {
           "id": "phase-3-define-core-data-model-done-the-model-can-support-multi-user-editing-without-relying-on-shared-json-files",
-          "title": "The model can support multi-user editing without relying on shared JSON files."
+          "title": "The model can support multi-user editing without relying on shared JSON files.",
+          "completed": true
         }
       ]
     },
@@ -735,7 +785,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-decide-whether-the-first-c-version-must-run-only-on-windows",
@@ -749,7 +800,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-decide-whether-the-mobiletablet-tool-is-webpwa-first",
@@ -763,7 +815,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-choose-database-postgresql-sql-server-or-sqlite-for-first-shared-server-version",
@@ -777,7 +830,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-choose-real-time-update-mechanism",
@@ -791,7 +845,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-choose-authentication-approach-for-incident-local-use",
@@ -805,7 +860,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-choose-installerdeployment-approach-for-the-desktop-client",
@@ -819,7 +875,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-write-an-architecture-decision-record-before-starting-the-rewrite",
@@ -833,7 +890,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         },
@@ -852,7 +910,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-server-aspnet-core",
@@ -866,7 +925,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-live-updates-signalr",
@@ -880,7 +940,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-database-postgresql-or-sql-server-for-shared-server-sqlite-for-localoffline-cache",
@@ -894,7 +955,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p4-mobiletablet-checklist-client-browser-based-pwa-served-by-the-incident-server",
@@ -908,7 +970,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -916,15 +979,18 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-4-choose-the-long-term-technical-stack-done-the-selected-stack-is-documented",
-          "title": "The selected stack is documented."
+          "title": "The selected stack is documented.",
+          "completed": true
         },
         {
           "id": "phase-4-choose-the-long-term-technical-stack-done-the-reason-for-the-choice-is-documented",
-          "title": "The reason for the choice is documented."
+          "title": "The reason for the choice is documented.",
+          "completed": true
         },
         {
           "id": "phase-4-choose-the-long-term-technical-stack-done-the-first-migration-milestone-is-small-enough-to-finish",
-          "title": "The first migration milestone is small enough to finish."
+          "title": "The first migration milestone is small enough to finish.",
+          "completed": true
         }
       ]
     },
@@ -949,7 +1015,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-database-connection",
@@ -963,7 +1030,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-schema-migrations",
@@ -977,7 +1045,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-api-endpoint-for-incident-summary",
@@ -991,7 +1060,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-api-endpoint-for-camps",
@@ -1005,7 +1075,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-api-endpoint-for-devices",
@@ -1019,7 +1090,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-api-endpoint-for-networks",
@@ -1033,7 +1105,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-api-endpoint-for-links",
@@ -1047,7 +1120,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-api-endpoint-for-checklist-templates",
@@ -1061,7 +1135,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-api-endpoint-for-checklist-runs",
@@ -1075,7 +1150,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-audit-logging-for-create-update-delete",
@@ -1089,7 +1165,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-server-health-endpoint",
@@ -1103,7 +1180,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-backupexport-command",
@@ -1117,7 +1195,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p5-add-restoreimport-command",
@@ -1131,7 +1210,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -1139,15 +1219,18 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-5-build-the-incident-server-foundation-done-two-clients-can-read-the-same-incident-data-from-the-server",
-          "title": "Two clients can read the same incident data from the server."
+          "title": "Two clients can read the same incident data from the server.",
+          "completed": true
         },
         {
           "id": "phase-5-build-the-incident-server-foundation-done-all-changes-are-stored-in-the-database",
-          "title": "All changes are stored in the database."
+          "title": "All changes are stored in the database.",
+          "completed": true
         },
         {
           "id": "phase-5-build-the-incident-server-foundation-done-changes-are-traceable-to-a-user-and-time",
-          "title": "Changes are traceable to a user and time."
+          "title": "Changes are traceable to a user and time.",
+          "completed": true
         }
       ]
     },
@@ -3185,32 +3268,16 @@ window.projectPlan = {
   ],
   "nearTermNextSteps": [
     {
-      "id": "near-term-next-steps-finish-documenting-the-python-prototype-workflows",
-      "title": "Finish documenting the Python prototype workflows."
+      "id": "near-term-p6-add-real-time-connection-endpoint",
+      "title": "Add real-time connection endpoint."
     },
     {
-      "id": "near-term-next-steps-create-an-architecture-decision-record-for-the-future-cnet-direction",
-      "title": "Create an architecture decision record for the future C#/.NET direction."
+      "id": "near-term-p6-add-client-connection-tracking",
+      "title": "Add client connection tracking."
     },
     {
-      "id": "near-term-next-steps-draft-the-first-shared-incident-data-model",
-      "title": "Draft the first shared incident data model."
-    },
-    {
-      "id": "near-term-next-steps-draft-the-first-checklist-template-format",
-      "title": "Draft the first checklist template format."
-    },
-    {
-      "id": "near-term-next-steps-build-one-real-itss-checklist-in-markdown-or-json",
-      "title": "Build one real ITSS checklist in markdown or JSON."
-    },
-    {
-      "id": "near-term-next-steps-decide-the-first-field-test-scenario",
-      "title": "Decide the first field test scenario."
-    },
-    {
-      "id": "near-term-next-steps-keep-all-current-prototype-changes-committed-and-pushed",
-      "title": "Keep all current prototype changes committed and pushed."
+      "id": "near-term-p6-broadcast-incident-changes",
+      "title": "Broadcast incident changes."
     }
   ],
   "blockers": [],
@@ -3220,6 +3287,6 @@ window.projectPlan = {
     "completionCriterionCount": 25,
     "weeklyChecklistItemCount": 10,
     "stopConditionCount": 6,
-    "nearTermNextStepCount": 7
+    "nearTermNextStepCount": 3
   }
 };
