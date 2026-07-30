@@ -108,6 +108,24 @@ function selectActivePhase(
     const orderedPhases =
         getOrderedPhases(phases);
 
+    const explicitPhaseId =
+        cleanText(projectPlan?.dashboardRules?.currentPhaseId);
+
+    if (explicitPhaseId) {
+        const explicitPhase =
+            orderedPhases.find(
+                (phase) => phase.id === explicitPhaseId
+            );
+
+        if (explicitPhase) {
+            return explicitPhase;
+        }
+
+        console.warn(
+            `Configured currentPhaseId was not found: ${explicitPhaseId}`
+        );
+    }
+
     const incompletePhase =
         orderedPhases.find((phase) => {
             const phaseTasks =

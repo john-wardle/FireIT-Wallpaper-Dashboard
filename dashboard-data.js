@@ -7,7 +7,7 @@
     C:\Users\Johnw\Projects\FireITManager\PROJECT_DASHBOARD.json
 
     Generated:
-    2026-07-30T06:43:01-07:00
+    2026-07-30T06:50:52-07:00
 
     Run build-dashboard-data.ps1 after changing the project JSON.
 */
@@ -30,7 +30,8 @@ window.projectPlan = {
   ],
   "guidingArchitecture": "Windows Desktop Client\n        |\n        | API and live updates\n        v\nIncident Server on the incident LAN\n        |\n        v\nDatabase, audit log, telemetry collectors, checklist content\n        |\n        v\nMobile / Tablet Checklist Client",
   "dashboardRules": {
-    "phaseSelection": "first-incomplete-phase",
+    "phaseSelection": "explicit-current-phase-with-first-incomplete-fallback",
+    "currentPhaseId": "phase-9-build-the-mobile-tablet-checklist-tool",
     "taskSelection": "first-incomplete-task-in-active-phase",
     "autoAdvancePhase": true,
     "weeklyTaskSource": "first-three-incomplete-tasks-in-active-phase",
