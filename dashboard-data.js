@@ -7,7 +7,7 @@
     C:\Users\Johnw\Projects\FireITManager\PROJECT_DASHBOARD.json
 
     Generated:
-    2026-07-30T04:54:55-07:00
+    2026-07-30T05:40:04-07:00
 
     Run build-dashboard-data.ps1 after changing the project JSON.
 */
@@ -1255,7 +1255,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-add-client-connection-tracking",
@@ -1269,7 +1270,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-broadcast-incident-changes",
@@ -1283,7 +1285,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-broadcast-camp-changes",
@@ -1297,7 +1300,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-broadcast-device-changes",
@@ -1311,7 +1315,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-broadcast-network-changes",
@@ -1325,7 +1330,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-broadcast-link-status-changes",
@@ -1339,7 +1345,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-broadcast-checklist-completion-changes",
@@ -1353,7 +1360,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-add-reconnect-behavior",
@@ -1367,7 +1375,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-add-stale-connection-cleanup",
@@ -1381,7 +1390,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-add-visible-connection-status-in-the-desktop-client",
@@ -1395,7 +1405,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-add-visible-connection-status-in-the-mobile-client",
@@ -1409,7 +1420,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         },
@@ -1428,7 +1440,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-add-optimistic-concurrency-tokens-for-important-records",
@@ -1442,7 +1455,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-show-a-conflict-warning-when-a-user-edits-stale-data",
@@ -1456,7 +1470,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p6-keep-audit-history-even-when-conflicts-are-resolved-manually",
@@ -1470,7 +1485,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -1478,11 +1494,13 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-6-add-real-time-multi-user-updates-done-two-users-can-update-the-same-incident-and-see-changes-appear-live",
-          "title": "Two users can update the same incident and see changes appear live."
+          "title": "Two users can update the same incident and see changes appear live.",
+          "completed": true
         },
         {
           "id": "phase-6-add-real-time-multi-user-updates-done-the-app-gives-clear-feedback-when-the-server-connection-is-lost",
-          "title": "The app gives clear feedback when the server connection is lost."
+          "title": "The app gives clear feedback when the server connection is lost.",
+          "completed": true
         }
       ]
     },
@@ -1507,7 +1525,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-rebuild-incident-workspace",
@@ -1521,7 +1540,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-rebuild-camp-ops-workspace",
@@ -1535,7 +1555,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-rebuild-inventory-workspace",
@@ -1549,7 +1570,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-rebuild-network-workspace",
@@ -1563,7 +1585,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-rebuild-outputs-workspace",
@@ -1577,7 +1600,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-add-standard-windows-keyboard-shortcuts",
@@ -1591,7 +1615,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-add-role-aware-menus-and-actions",
@@ -1605,7 +1630,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-add-server-connection-settings",
@@ -1619,7 +1645,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-add-user-sign-in-or-incident-user-selection",
@@ -1633,7 +1660,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-add-local-cache-if-offline-mode-is-required",
@@ -1647,7 +1675,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-add-error-and-validation-display",
@@ -1661,7 +1690,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p7-add-printexport-workflows",
@@ -1675,7 +1705,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -1683,11 +1714,13 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-7-build-the-windows-desktop-client-done-the-desktop-app-can-replace-the-python-prototype-for-day-to-day-incident-data-entry",
-          "title": "The desktop app can replace the Python prototype for day-to-day incident data entry."
+          "title": "The desktop app can replace the Python prototype for day-to-day incident data entry.",
+          "completed": true
         },
         {
           "id": "phase-7-build-the-windows-desktop-client-done-the-ui-feels-familiar-to-windows-users-and-does-not-require-training-for-basic-navigation",
-          "title": "The UI feels familiar to Windows users and does not require training for basic navigation."
+          "title": "The UI feels familiar to Windows users and does not require training for basic navigation.",
+          "completed": true
         }
       ]
     },
@@ -3268,16 +3301,16 @@ window.projectPlan = {
   ],
   "nearTermNextSteps": [
     {
-      "id": "near-term-p6-add-real-time-connection-endpoint",
-      "title": "Add real-time connection endpoint."
+      "id": "near-term-p8-define-map-object-types-camp-building-device-link-service-vlan-wan-wireless",
+      "title": "Define map object types: camp, building, device, link, service, VLAN, WAN, wireless."
     },
     {
-      "id": "near-term-p6-add-client-connection-tracking",
-      "title": "Add client connection tracking."
+      "id": "near-term-p8-define-visual-status-colors",
+      "title": "Define visual status colors."
     },
     {
-      "id": "near-term-p6-broadcast-incident-changes",
-      "title": "Broadcast incident changes."
+      "id": "near-term-p8-define-status-labels-unknown-up-degraded-down-disabled-planned-maintenance",
+      "title": "Define status labels: unknown, up, degraded, down, disabled, planned, maintenance."
     }
   ],
   "blockers": [],
