@@ -7,7 +7,7 @@
     C:\Users\Johnw\Projects\FireITManager\PROJECT_DASHBOARD.json
 
     Generated:
-    2026-07-30T06:14:10-07:00
+    2026-07-30T06:43:01-07:00
 
     Run build-dashboard-data.ps1 after changing the project JSON.
 */
@@ -2121,7 +2121,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-works-on-tablet-and-phone",
@@ -2135,7 +2136,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-uses-large-touch-targets",
@@ -2149,7 +2151,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-works-on-incident-lan-without-internet",
@@ -2163,7 +2166,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-caches-checklist-content-for-short-outages",
@@ -2177,7 +2181,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         },
@@ -2196,7 +2201,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-view-camp-map-summary",
@@ -2210,7 +2216,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-view-device-list",
@@ -2224,7 +2231,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-view-link-status-list",
@@ -2238,7 +2246,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-search-hostname-ip-mac-asset-tag-building-or-checklist",
@@ -2266,7 +2275,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-start-a-checklist-run",
@@ -2280,7 +2290,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-check-off-steps",
@@ -2294,7 +2305,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-add-notes-to-checklist-steps",
@@ -2308,7 +2320,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-attach-photos",
@@ -2322,7 +2335,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-mark-blockers",
@@ -2336,7 +2350,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-assign-follow-up-task",
@@ -2350,7 +2365,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-sync-completed-checklist-to-server",
@@ -2364,7 +2380,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-view-troubleshooting-guides",
@@ -2378,7 +2395,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-view-documentation-library",
@@ -2392,7 +2410,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-view-contact-escalation-information",
@@ -2406,7 +2425,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         },
@@ -2425,7 +2445,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-icp-camp-network-setup",
@@ -2439,7 +2460,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-starlink-satellite-setup",
@@ -2453,7 +2475,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-router-setup",
@@ -2467,7 +2490,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-switch-setup",
@@ -2481,7 +2505,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-wi-fi-access-point-setup",
@@ -2495,7 +2520,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-printer-setup",
@@ -2509,7 +2535,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-user-workstation-setup",
@@ -2523,7 +2550,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-account-access-request-handling",
@@ -2537,7 +2565,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-daily-network-health-check",
@@ -2551,7 +2580,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-daily-backupexport-check",
@@ -2565,7 +2595,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-link-outage-troubleshooting",
@@ -2579,7 +2610,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-slow-network-troubleshooting",
@@ -2593,7 +2625,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-no-internet-troubleshooting",
@@ -2607,7 +2640,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-radio-cache-coml-coordination-notes",
@@ -2621,7 +2655,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-documentation-handoff",
@@ -2635,7 +2670,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-demobilization-checklist",
@@ -2649,7 +2685,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         },
@@ -2668,7 +2705,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-purpose",
@@ -2752,7 +2790,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-expected-result-per-step",
@@ -2766,7 +2805,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-troubleshooting-hint-per-step",
@@ -2780,7 +2820,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-required-photo-or-note-flag",
@@ -2794,7 +2835,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-completion-criteria",
@@ -2822,7 +2864,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -2830,11 +2873,13 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-9-build-the-mobile-tablet-checklist-tool-done-an-itss-can-walk-camp-with-a-tablet-or-phone-and-complete-a-checklist-without-returning-to-the-desktop-app",
-          "title": "An ITSS can walk camp with a tablet or phone and complete a checklist without returning to the desktop app."
+          "title": "An ITSS can walk camp with a tablet or phone and complete a checklist without returning to the desktop app.",
+          "completed": true
         },
         {
           "id": "phase-9-build-the-mobile-tablet-checklist-tool-done-completed-checklist-runs-become-part-of-the-incident-record",
-          "title": "Completed checklist runs become part of the incident record."
+          "title": "Completed checklist runs become part of the incident record.",
+          "completed": true
         }
       ]
     },
