@@ -7,7 +7,7 @@
     C:\Users\Johnw\Projects\FireITManager\PROJECT_DASHBOARD.json
 
     Generated:
-    2026-07-30T05:40:04-07:00
+    2026-07-30T06:14:10-07:00
 
     Run build-dashboard-data.ps1 after changing the project JSON.
 */
@@ -1745,7 +1745,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-define-visual-status-colors",
@@ -1759,7 +1760,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-define-status-labels-unknown-up-degraded-down-disabled-planned-maintenance",
@@ -1773,7 +1775,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-define-status-priority-when-several-signals-conflict",
@@ -1787,7 +1790,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-draw-camps-and-buildings",
@@ -1815,7 +1819,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-draw-virtual-links",
@@ -1829,7 +1834,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-draw-wan-satellite-internet-paths",
@@ -1843,7 +1849,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-draw-wireless-links",
@@ -1857,7 +1864,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-show-link-direction-and-type-where-useful",
@@ -1871,7 +1879,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-show-hoverclick-details-for-each-object",
@@ -1885,7 +1894,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-show-last-seen-time-for-each-status",
@@ -1899,7 +1909,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-show-manual-override-indicator",
@@ -1927,7 +1938,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-add-filtering-by-network-camp-device-type-and-status",
@@ -1941,7 +1953,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-add-search-for-device-ip-mac-hostname-or-person",
@@ -1974,7 +1987,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-snmp",
@@ -1988,7 +2002,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-httphttps-checks",
@@ -2002,7 +2017,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-ssh-reachability",
@@ -2016,7 +2032,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-routerswitch-api-where-available",
@@ -2030,7 +2047,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-lldpcdp-where-available",
@@ -2044,7 +2062,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p8-manual-itss-status-override",
@@ -2058,7 +2077,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             }
           ]
         }
@@ -2066,11 +2086,13 @@ window.projectPlan = {
       "completionCriteria": [
         {
           "id": "phase-8-build-the-live-network-map-done-a-user-can-look-at-the-map-and-quickly-identify-what-is-down-degraded-or-unknown",
-          "title": "A user can look at the map and quickly identify what is down, degraded, or unknown."
+          "title": "A user can look at the map and quickly identify what is down, degraded, or unknown.",
+          "completed": true
         },
         {
           "id": "phase-8-build-the-live-network-map-done-link-state-changes-appear-live-for-all-connected-users",
-          "title": "Link state changes appear live for all connected users."
+          "title": "Link state changes appear live for all connected users.",
+          "completed": true
         }
       ]
     },
