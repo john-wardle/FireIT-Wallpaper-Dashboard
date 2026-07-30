@@ -12,6 +12,14 @@ class DashboardServer(http.server.ThreadingHTTPServer):
     allow_reuse_address = True
 
 
+class NoCacheRequestHandler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
+        super().end_headers()
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Serve the FireIT dashboard.")
     parser.add_argument("--root", required=True)
@@ -38,7 +46,7 @@ def main() -> int:
     sys.stdout = log_file
     sys.stderr = log_file
 
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
+    handler = functools.partial(NoCacheRequestHandler, directory=root)
     server = DashboardServer((args.host, args.port), handler)
 
     write_log(f"Serving {root} at http://{args.host}:{args.port}.")
