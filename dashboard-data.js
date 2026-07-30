@@ -7,7 +7,7 @@
     C:\Users\Johnw\Projects\FireITManager\PROJECT_DASHBOARD.json
 
     Generated:
-    2026-07-30T06:50:52-07:00
+    2026-07-30T07:11:14-07:00
 
     Run build-dashboard-data.ps1 after changing the project JSON.
 */
@@ -31,7 +31,7 @@ window.projectPlan = {
   "guidingArchitecture": "Windows Desktop Client\n        |\n        | API and live updates\n        v\nIncident Server on the incident LAN\n        |\n        v\nDatabase, audit log, telemetry collectors, checklist content\n        |\n        v\nMobile / Tablet Checklist Client",
   "dashboardRules": {
     "phaseSelection": "explicit-current-phase-with-first-incomplete-fallback",
-    "currentPhaseId": "phase-9-build-the-mobile-tablet-checklist-tool",
+    "currentPhaseId": "phase-10-security-access-and-audit",
     "taskSelection": "first-incomplete-task-in-active-phase",
     "autoAdvancePhase": true,
     "weeklyTaskSource": "first-three-incomplete-tasks-in-active-phase",
@@ -2262,7 +2262,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-open-standard-itss-checklists",
@@ -2721,7 +2722,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-role-owner",
@@ -2735,7 +2737,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-required-tools",
@@ -2749,7 +2752,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-safety-notes",
@@ -2763,7 +2767,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-prerequisites",
@@ -2777,7 +2782,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-steps",
@@ -2851,7 +2857,8 @@ window.projectPlan = {
                 "Relevant tests, review, or validation have been completed.",
                 "The result is committed before the task is marked complete."
               ],
-              "files": []
+              "files": [],
+              "completed": true
             },
             {
               "id": "p9-version",
